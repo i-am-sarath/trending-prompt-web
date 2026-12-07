@@ -6,7 +6,7 @@ import PinterestSave from '../../components/PinterestSave.astro';
 import { publishedPosts, publishedPrompts, relatedPosts, relatedPrompts, subjectsOf } from '../../lib/content';
 import { mediaRecord, mediaUrl, pinUrl } from '../../lib/images';
 import { excerpt, formatDate, isoDate } from '../../lib/prompt';
-import { absolute, SITE } from '../../lib/site';
+import { absolute, CREATOR, SITE } from '../../lib/site';
 import { categoryLabel, tagHref, tagSlug, toolHub } from '../../lib/taxonomy';
 
 export async function getStaticPaths() {
@@ -53,8 +53,12 @@ const schema = [
     image: [absolute(mediaUrl(entry.slug)), ...(pinSrc ? [absolute(pinSrc)] : [])],
     thumbnailUrl: absolute(mediaUrl(entry.slug)),
     creditText: credit,
-    creator: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+    creator: CREATOR,
     publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+    copyrightHolder: CREATOR,
+    copyrightYear: date.getUTCFullYear(),
+    copyrightNotice: SITE.copyrightNotice,
+    license: SITE.licenseUrl,
     mainEntityOfPage: pageUrl,
     ...(tool ? { about: { '@type': 'SoftwareApplication', name: tool } } : {}),
   },
@@ -67,7 +71,11 @@ const schema = [
     width: display.width,
     height: display.height,
     datePublished: isoDate(date),
-    creditText: credit ?? tool,
+    creditText: credit ?? `${SITE.name} (${tool})`,
+    creator: CREATOR,
+    copyrightNotice: SITE.copyrightNotice,
+    license: SITE.licenseUrl,
+    acquireLicensePage: SITE.acquireLicenseUrl,
     isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url },
   },
   {

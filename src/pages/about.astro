@@ -1,65 +1,122 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE } from '../lib/site';
+import { SITE, CREATOR } from '../lib/site';
 
 const title = 'About trendingprompt';
 const description =
-  'What trendingprompt publishes, how each prompt is tested before it goes up, and who is behind the site.';
+  'Who runs trendingprompt, how each AI image prompt is tested before it goes up, how example images are made and labelled, and how to reach me.';
 
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'AboutPage',
   name: title,
   description,
-  url: `${SITE.url}/about`,
+  url: `${SITE.url}/about/`,
   publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url, email: SITE.email },
+  mainEntity: {
+    '@type': 'Person',
+    name: SITE.owner.name,
+    jobTitle: 'Independent product builder',
+    url: SITE.owner.sameAs[0],
+    sameAs: [...SITE.owner.sameAs],
+    homeLocation: { '@type': 'Country', name: 'India' },
+    alumniOf: { '@type': 'Organization', name: 'NSRCEL, IIM Bangalore' },
+    worksFor: CREATOR,
+    knowsAbout: ['AI image prompts', 'Product design', 'Tech marketing', 'Generative AI'],
+  },
 };
 ---
 <BaseLayout title={`${title} — trendingprompt`} description={description} schema={schema}>
   <section class="shell page">
     <p class="eyebrow">About</p>
-    <h1 class="page__title">A prompt a day, with the picture it made</h1>
+    <h1 class="page__title">AI image prompts you can paste, with the picture they made</h1>
     <p class="lede">
       Most places that share AI prompts show you the image and bury the words, or list the words
-      with no evidence they produce anything. trendingprompt publishes both, together, one entry
-      at a time.
+      with no evidence they produce anything. trendingprompt publishes both together, and tells you
+      how the picture was made. I'm Sarath Ramesh, and I run it.
     </p>
 
     <div class="page__body prose">
+      {/* PHOTO: add a square photo of Sarath here once approved, e.g.
+          <img src="/uploads/sarath-ramesh.jpg" alt="Sarath Ramesh" width="160" height="160" /> */}
+      <h2>Who runs this</h2>
+      <p>
+        I'm Sarath Ramesh, an independent product builder based in India. I build small products
+        on my own and ship them, wherever I happen to be working. Money Pi, a voice budget tracker, is
+        live on the <a href="https://apps.apple.com/in/app/money-pi-voice-budget-tracker/id6817690401" rel="noopener">Apple App Store</a>.
+        <a href="https://filtercamera.com/" rel="noopener">Filter Camera</a> and
+        <a href="https://rollbooth.com/" rel="noopener">Rollbooth</a> are browser-based photo tools.
+        I'm strong on the tech, marketing and design sides of a product, which is why this site is
+        built the way it is: fast pages, clear copy, and nothing that gets in your way.
+      </p>
+      <p>
+        I completed the NSRCEL incubation programme at IIM Bangalore in November 2026, and I write
+        in the Generative AI publication on Medium. You can find me on
+        <a href={SITE.owner.sameAs[0]} rel="me noopener">LinkedIn</a> and
+        <a href={SITE.owner.sameAs[1]} rel="me noopener">GitHub</a>.
+      </p>
+      <p>
+        trendingprompt is an independent project, not a company or a content farm. Prompts and guides
+        are prepared with the help of AI tools and are checked and approved by me before anything
+        goes live. Nothing is published automatically.
+      </p>
+
       <h2>What gets published</h2>
       <p>
-        Each entry is the example image, the exact text that produced it, the tool it was made in,
-        and — where it helps — notes on which clause is doing the heavy lifting and what to change.
-        Nothing is paraphrased. The text on the page is the text that went into the model, punctuation
-        and parameters included, so you can paste it and get something recognisably similar.
+        Each entry is the exact prompt text, the tool it was written for, an example image, and
+        written notes: what each part of the prompt does, how to use it step by step, variations to
+        try, and common problems. The text on the page is the text that went into the model,
+        punctuation and parameters included, so you can paste it and get something recognisably
+        similar. New prompts are added several times a week, not on a fixed daily schedule.
       </p>
       <p>
         Prompts are grouped by job and by tool: image generation, image editing, ChatGPT, Claude,
-        Grok, Gemini, Midjourney, and other agents. Older topic archives such as portrait and product
-        are still there, because a lighting clause that works in one model usually works in another.
+        Grok, Gemini, Midjourney, and other agents. Topic archives such as portrait and product are
+        still there, because a lighting clause that works in one model usually works in another.
       </p>
 
-      <h2>How each prompt is tested</h2>
+      <h2>Editorial policy: how prompts are tested</h2>
       <p>
-        A prompt does not go up until it has been run more than once and the picture on the page is
-        the actual output. Image-editing prompts are run with a reference photo. Image-generation
-        prompts are run from a clean session with no reference image. If the result only shows up
-        on a lucky seed, the prompt gets rewritten or dropped. Where a result depends on a specific
-        model version or parameter, that is stated on the entry.
+        A prompt is run at least twice in the tool named on its page before it goes up. Image-editing
+        prompts are run with a reference photo of the site owner or of an adult who agreed to it.
+        Image-generation prompts are run from a clean session with no reference image. If the result
+        only appears on a lucky run, the prompt is rewritten or dropped. When a result depends on a
+        specific tool version or parameter, the page says so.
       </p>
       <p>
-        Images are the raw output of the tool named on the entry. When something has been upscaled
-        or cropped, the entry says so. Nothing is retouched to look better than the prompt can
-        actually produce, because the whole point of the site is that you can reproduce it.
+        The tool named on a page is the tool that made the example image. I only name a tool I have
+        actually run. If I have not run a prompt in a tool, I do not claim it works there.
+      </p>
+      <p>
+        Prompts follow some limits. No prompts that imitate a real person who has not agreed, no
+        sexual or violent content, nothing involving children, no imitation of a trademarked brand
+        or logo, and no prompt copied from another site. Where a prompt is inspired by a trend, I
+        write my own wording and run it myself.
+      </p>
+
+      <h2>How example images are made and labelled</h2>
+      <p>
+        Example images are AI-generated. {/* DECISION (Sarath): name the model(s) here, or state a general rule.
+        Until it is decided, this sentence must stay as written and no image may be credited to a named
+        product that was not actually run. */}
+        Each page names the tool that produced its image in the caption and in the page's structured
+        data. Images are the raw output of that tool, with resizing and cropping only. When anything
+        else is done to an image, the page says so. I do not retouch images to look better than the
+        prompt can actually produce, because the point of the site is that you can reproduce them.
+      </p>
+      <p>
+        {/* DECISION (Sarath): choose one disclosure line and delete the other. */}
+        {/* Option A: */}
+        Every example image on this site is labelled "AI-generated" on the page.
+        {/* Option B: Images are described as "example output" with the tool name; no extra label. */}
       </p>
 
       <h2>The guides</h2>
       <p>
-        Alongside the daily entries, the <a href="/blog">blog</a> covers the craft underneath them:
-        how prompt structure affects what a model weights, what the parameters actually change,
-        which camera and lighting vocabulary carries real meaning, and where the tools genuinely
-        differ from one another. These are written from repeated hands-on use, and updated when the
-        tools change — which, in this field, is often.
+        Alongside the prompts, the <a href="/blog">blog</a> covers the craft underneath them: how
+        prompt structure affects what a model weights, what the parameters change, which camera and
+        lighting words carry real meaning, and where the tools differ. Guides are updated when the
+        tools change, and substantial updates carry an updated date.
       </p>
 
       <h2>Corrections</h2>
@@ -67,31 +124,24 @@ const schema = {
         If a prompt on this site does not reproduce, or a guide describes a parameter that has since
         changed, that is a bug and worth reporting. Write to
         <a href={`mailto:${SITE.email}`}>{SITE.email}</a> and the entry gets re-tested. Corrections
-        are made on the page itself rather than quietly deleted, and substantive guide updates carry
-        an updated date.
-      </p>
-
-      <h2>Who runs this</h2>
-      <p>
-        trendingprompt is an independent project run by Sarath, not a company or a content farm.
-        There is no team and no syndication. New prompts and guides are added as files in the site
-        repository and checked before they go live.
+        are made on the page itself rather than quietly deleted.
       </p>
 
       <h2>How the site pays for itself</h2>
       <p>
-        The site is free and has no accounts, no paywall, and no newsletter to sign up for. Running
-        costs are covered by advertising. Ads, where present, are clearly distinguishable from
-        editorial content, and no advertiser has any input into which prompts get published or how
-        the tools are assessed. See the <a href="/privacy">privacy policy</a> for what advertising
-        means for the data collected about your visit.
+        The site is free and has no accounts, no paywall, and no newsletter to sign up for. I may
+        show ads from Google AdSense in the future. If I do, they will be clearly separate from the
+        editorial content, and no advertiser has any say over which prompts get published or how
+        the tools are assessed. {/* If affiliate links or paid products are added later, disclose them here. */}
+        See the <a href="/privacy">privacy policy</a> for what advertising means for the data
+        collected about your visit.
       </p>
 
       <h2>Contact</h2>
       <p>
-        Corrections, takedown requests, and advertising enquiries all go to
-        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. More detail on the
-        <a href="/contact">contact page</a>.
+        Corrections, takedown requests, licensing questions and advertising enquiries all go to
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. {/* CONFIRM before publishing: add "I read this mailbox myself" only if hello@trendingprompt.org really lands in a mailbox Sarath reads. */}More detail on
+        the <a href="/contact">contact page</a>.
       </p>
     </div>
   </section>
