@@ -41,6 +41,9 @@ const prompts = defineCollection({
     trending: z.boolean().default(false),
     /** Hidden from the site, sitemap, and feeds. The file is still validated. */
     draft: z.boolean().default(false),
+  }).refine((d) => d.draft || d.tool !== 'MODEL-TBD', {
+    message: 'tool is still MODEL-TBD. Name the product that really produced the example image before publishing.',
+    path: ['tool'],
   }),
 });
 

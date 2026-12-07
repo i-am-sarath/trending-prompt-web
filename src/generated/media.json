@@ -27,6 +27,20 @@
     "pinWidth": 1000,
     "pinHeight": 1500
   },
+  "blue-ballpoint-graph-paper-sketch": {
+    "width": 1200,
+    "height": 1600,
+    "pin": true,
+    "pinWidth": 1000,
+    "pinHeight": 1500
+  },
+  "christmas-tree-lights-living-room-portrait": {
+    "width": 1200,
+    "height": 1600,
+    "pin": true,
+    "pinWidth": 1000,
+    "pinHeight": 1500
+  },
   "collectible-action-figure--blister-pack-edition": {
     "width": 1024,
     "height": 1536,
@@ -48,7 +62,14 @@
     "pinWidth": 1000,
     "pinHeight": 1500
   },
-  "golden-hour-café-motion-portrait": {
+  "enchanted-forest-knight": {
+    "width": 1200,
+    "height": 1600,
+    "pin": true,
+    "pinWidth": 1000,
+    "pinHeight": 1500
+  },
+  "golden-hour-caf\u00e9-motion-portrait": {
     "width": 1122,
     "height": 1402,
     "pin": true,
@@ -62,12 +83,25 @@
     "pinWidth": 1000,
     "pinHeight": 1500
   },
+  "holiday-collector-edition-action-figure-gift-set": {
+    "width": 1600,
+    "height": 1600,
+    "pin": true,
+    "pinWidth": 1000,
+    "pinHeight": 1500,
+    "pinImage": "/uploads/holiday-collector-edition-action-figure-gift-set-pin.jpg"
+  },
   "levitating-sneaker-splash-shot": {
     "width": 1600,
     "height": 1600,
     "pin": true,
     "pinWidth": 1000,
     "pinHeight": 1500
+  },
+  "luxury-monogram-logo-emblem": {
+    "width": 1600,
+    "height": 1600,
+    "pin": false
   },
   "neon-rain-cyberpunk-street": {
     "width": 1073,
@@ -76,9 +110,23 @@
     "pinWidth": 1000,
     "pinHeight": 1500
   },
+  "new-year-2027-rooftop-celebration-portrait": {
+    "width": 1200,
+    "height": 1600,
+    "pin": true,
+    "pinWidth": 1000,
+    "pinHeight": 1500
+  },
   "old-money-porsche-editorial": {
     "width": 1086,
     "height": 1448,
+    "pin": true,
+    "pinWidth": 1000,
+    "pinHeight": 1500
+  },
+  "old-photo-restoration-repair-sharpen-colorize": {
+    "width": 1200,
+    "height": 1600,
     "pin": true,
     "pinWidth": 1000,
     "pinHeight": 1500
@@ -114,6 +162,13 @@
   "stillness-in-the-city": {
     "width": 1023,
     "height": 1537,
+    "pin": true,
+    "pinWidth": 1000,
+    "pinHeight": 1500
+  },
+  "winter-mountain-snow-cottage-portrait": {
+    "width": 1200,
+    "height": 1600,
     "pin": true,
     "pinWidth": 1000,
     "pinHeight": 1500
