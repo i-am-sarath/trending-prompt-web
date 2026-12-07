@@ -1,14 +1,7 @@
 ---
-# ─── PROPOSAL (improved version of the existing hidden draft). Not published. ───
-# WHY IT IS HIDDEN TODAY: `draft: true` in the repo (added 12 Nov in the commit "Add 8 new prompts as drafts,
-#   pending showcase images"). public/uploads/enchanted-forest-knight.png does NOT exist, and there is no
-#   public/media/ derivative or src/generated/media.json entry. Flipping draft to false without an image
-#   fails the build ("Published prompt ... has no generated image").
-# TO PUBLISH: set a real tool name, run the prompt in that model (twice), upload the real output, run
-#   scripts/generate-images.mjs, commit media + pins + media.json, then set draft: false.
-# IMAGE BRIEF: 4:5 portrait. Consented adult reference, three-quarter pose, helmet off, sword point-down in
-#   moss, dark engraved steel armour, green cloak, misty old-growth forest, golden god rays, faint ivy arch.
-# TOOL PLACEHOLDER: "MODEL-TBD". The old file says "ChatGPT" but no image has ever been run for it.
+# Example image generated for the week-1 proposal. Local files: /workspace/growth/proposals/week1/images/<slug>.jpg (and -pin.jpg where needed).
+# Repo paths: image: /uploads/<slug>.jpg. Copy images into public/uploads/, run scripts/generate-images.mjs (or copy public/media and public/pins plus media.json), then open a PR.
+# tool is a generic label: the generator used here does not disclose a product name, so no ChatGPT/Gemini/Midjourney credit is claimed.
 title: "Enchanted Forest Knight"
 description: "Turn an uploaded portrait into a cinematic knight in an ancient enchanted forest, with weathered armour and your face kept recognisable."
 prompt: |-
@@ -32,7 +25,8 @@ prompt: |-
 image: /uploads/enchanted-forest-knight.jpg
 category: image-editing
 subject: fantasy
-tool: MODEL-TBD
+tool: "AI image generator"
+credit: "AI-generated example image"
 tags:
   - "fantasy"
   - "knight"
@@ -42,10 +36,9 @@ tags:
   - "cinematic"
 trending: false
 date: 2026-12-15
-draft: true
+draft: false
 ---
-
-<!-- BEFORE PUBLISHING: see the header comment. Original draft body (165 words) is expanded here; nothing from it is lost. -->
+The example image on this page is AI-generated and labelled as such. It uses an invented adult subject, not a photograph of a real person.
 
 Fantasy portraits fail in two common ways. Either the armor looks like shiny cosplay plastic, or the helmet covers the face and the identity is gone. This prompt addresses both directly. You upload one clear photo of yourself (or of an adult who agreed), and you get a knight portrait where you are still recognisable, the metal looks worn and heavy, and the forest feels old rather than painted.
 

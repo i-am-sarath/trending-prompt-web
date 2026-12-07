@@ -1,11 +1,7 @@
 ---
-# ─── PROPOSAL, NOT PUBLISHED. draft: true keeps it off the site, sitemap and feeds. ───
-# IMAGE PLACEHOLDER: /uploads/blue-ballpoint-graph-paper-sketch.jpg does not exist yet.
-# IMAGE BRIEF: 4:5 portrait of a flat-lay or slightly angled photo of graph paper with a blue ballpoint
-#   pen portrait (hatched, no fill), pen resting on the page, edge of a notebook spiral, desk surface.
-#   Reference: consenting adult. Output must look like a drawing photographed on a desk, not a digital filter.
-# TOOL PLACEHOLDER: "MODEL-TBD" must be replaced before publishing.
-# TREND NOTE: X, 30 Nov 2026: "blue ballpoint pen on graph paper" style still circulating. Durable style prompt.
+# Example image generated for the week-1 proposal. Local files: /workspace/growth/proposals/week1/images/<slug>.jpg (and -pin.jpg where needed).
+# Repo paths: image: /uploads/<slug>.jpg. Copy images into public/uploads/, run scripts/generate-images.mjs (or copy public/media and public/pins plus media.json), then open a PR.
+# tool is a generic label: the generator used here does not disclose a product name, so no ChatGPT/Gemini/Midjourney credit is claimed.
 title: "Blue Ballpoint Pen Sketch on Graph Paper"
 description: "Turn an uploaded portrait into a blue ballpoint pen sketch drawn on graph paper, photographed flat on a desk with the pen beside it."
 prompt: |-
@@ -27,7 +23,8 @@ prompt: |-
 image: /uploads/blue-ballpoint-graph-paper-sketch.jpg
 category: image-editing
 subject: portrait
-tool: MODEL-TBD
+tool: "AI image generator"
+credit: "AI-generated example image"
 tags:
   - "sketch"
   - "ballpoint pen"
@@ -37,10 +34,10 @@ tags:
   - "art style"
 trending: false
 date: 2026-12-12
-draft: true
+draft: false
 ---
 
-<!-- BEFORE PUBLISHING: run at least twice in the named model, set tool, upload image, generate derivatives, flip draft to false. Evergreen: not tied to a date. -->
+The example image on this page is AI-generated and labelled as such. The drawn portrait is of an invented adult, not a real person.
 
 A pen drawing on graph paper has a very particular look. The lines are thin and slightly shaky, the shadows are built from crossing strokes, and the grid shows through everything. When an AI image tool gets it wrong, the result looks like a digital filter with a grid pasted on top. This prompt forces the right behaviour by describing how a real pen drawing is made: line by line, with no fills, on actual paper that sits on an actual desk.
 

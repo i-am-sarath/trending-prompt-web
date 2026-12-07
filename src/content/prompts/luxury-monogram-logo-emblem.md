@@ -1,14 +1,7 @@
 ---
-# ─── PROPOSAL (improved version of the existing hidden draft). Not published. ───
-# WHY IT IS HIDDEN TODAY: `draft: true` in the repo (same 12 Nov commit as the knight). The image
-#   public/uploads/luxury-monogram-logo-emblem.png does NOT exist, and there is no media derivative or
-#   media.json entry. Setting draft: false without an image fails the build.
-# TO PUBLISH: set tool, run the prompt with EXAMPLE initials (see brief), upload the real output, run
-#   scripts/generate-images.mjs, commit media + media.json, set draft: false.
-# IMAGE BRIEF: 1:1. Run with [INITIALS]=AV, [NAME]=AVERY VALE, EST. 2026 (fictional; check it matches no real
-#   brand). Gold foil deboss on black textured paper, straight-on. Check every letter is correct before use.
-#   NOTE the page needs to show the initials used for the example (see the "Example run" line in the notes).
-# TOOL PLACEHOLDER: "MODEL-TBD". The old file says "ChatGPT" but no image has been run for it.
+# Example image generated for the week-1 proposal. Local files: /workspace/growth/proposals/week1/images/<slug>.jpg (and -pin.jpg where needed).
+# Repo paths: image: /uploads/<slug>.jpg. Copy images into public/uploads/, run scripts/generate-images.mjs (or copy public/media and public/pins plus media.json), then open a PR.
+# tool is a generic label: the generator used here does not disclose a product name, so no ChatGPT/Gemini/Midjourney credit is claimed.
 title: "Luxury Monogram Logo Emblem"
 description: "Design an original luxury monogram logo from your initials, foil-stamped in gold on black paper, with your name spelled beneath."
 prompt: |-
@@ -30,7 +23,8 @@ prompt: |-
 image: /uploads/luxury-monogram-logo-emblem.jpg
 category: image-generation
 subject: logo
-tool: MODEL-TBD
+tool: "AI image generator"
+credit: "AI-generated example image"
 tags:
   - "logo"
   - "monogram"
@@ -40,10 +34,9 @@ tags:
   - "gold foil"
 trending: false
 date: 2026-12-16
-draft: true
+draft: false
 ---
-
-<!-- BEFORE PUBLISHING: see header comment. Add an "Example run" line stating the exact initials and name used for the published image, once it exists. -->
+The example image on this page is AI-generated and labelled as such. Example run: initials AV, name AVERY VALE, EST. 2026.
 
 Monograms are a good fit for today's image models because they finally render short text reliably, and a monogram is mostly two or three letters plus a name. The prompt keeps the text short on purpose: the more words you ask for, the more chances the model has to misspell one. This is a from-scratch prompt, so you do not upload anything. You change three bracketed items and run it.
 

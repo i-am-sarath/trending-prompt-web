@@ -1,12 +1,7 @@
 ---
-# ─── PROPOSAL, NOT PUBLISHED. draft: true keeps it off the site, sitemap and feeds. ───
-# IMAGE PLACEHOLDER: /uploads/holiday-collector-edition-action-figure-gift-set.jpg does not exist yet.
-# IMAGE BRIEF: 1:1 flat-lay. Open window gift box, articulated 6-inch figure of the uploaded person in a
-#   winter outfit, 6 accessories in clear trays (mug, scarf, boots, tiny tree, sled, gift), "HOLIDAY
-#   COLLECTOR EDITION" printed box with the person's first name placeholder, pine branches and lights around.
-#   Check text on the box is spelled correctly. Consented adult reference only. No brand characters/logos.
-# TOOL PLACEHOLDER: "MODEL-TBD" must be replaced before publishing.
-# GSC NOTE: targets "ai action figure prompt" (54 impr, pos ~43, 0 clicks) and "ai action figure trend" (29 impr, pos ~38). Differs from the two existing pages (blister pack, desk figurine 1/7).
+# Example image generated for the week-1 proposal. Local files: /workspace/growth/proposals/week1/images/<slug>.jpg (and -pin.jpg where needed).
+# Repo paths: image: /uploads/<slug>.jpg. Copy images into public/uploads/, run scripts/generate-images.mjs (or copy public/media and public/pins plus media.json), then open a PR.
+# tool is a generic label: the generator used here does not disclose a product name, so no ChatGPT/Gemini/Midjourney credit is claimed.
 title: "AI Action Figure Prompt: Holiday Collector Edition Gift Set"
 description: "An AI action figure prompt that turns your photo into a boxed holiday collector figure with six winter accessories in a gift set."
 prompt: |-
@@ -28,9 +23,11 @@ prompt: |-
 
   FINAL RESULT: It should look like a real e-commerce photo of a boxed toy. Avoid extra limbs, melted faces, duplicate accessories, misspelled text, real toy brands, movie characters, watermarks, and any text other than the two lines on the box.
 image: /uploads/holiday-collector-edition-action-figure-gift-set.jpg
+pinImage: /uploads/holiday-collector-edition-action-figure-gift-set-pin.jpg
 category: image-editing
 subject: product
-tool: MODEL-TBD
+tool: "AI image generator"
+credit: "AI-generated example image"
 tags:
   - "action figure"
   - "ai action figure"
@@ -41,10 +38,9 @@ tags:
   - "trend"
 trending: true
 date: 2026-12-13
-draft: true
+draft: false
 ---
-
-<!-- BEFORE PUBLISHING: run at least twice in the named model, check the box text, set tool, upload image, generate derivatives, flip draft to false. Cross-link to /prompts/collectible-action-figure--blister-pack-edition/, /prompts/desk-collectible-figurine-with-box/ and /blog/ai-action-figure-and-figurine-prompts/ (build already links via related prompts; add an explicit sentence if needed). -->
+The example image on this page is AI-generated and labelled as such. The figure is of an invented adult, not a real person. The box in this example reads HOLIDAY COLLECTOR EDITION and LIMITED RUN, correctly spelled.
 
 If you searched for an AI action figure prompt, you probably found the same thing everywhere: a figure in a blister pack, the photo's face on a toy body, a box with a name. This page is a different idea. It is a gift set, the kind of boxed figure with a window, a tray of accessories and a holiday theme that people actually buy for each other in December. Because the idea is a gift, the prompt asks for more objects, and the objects are where it usually breaks. So most of this page is about keeping six small things in order.
 

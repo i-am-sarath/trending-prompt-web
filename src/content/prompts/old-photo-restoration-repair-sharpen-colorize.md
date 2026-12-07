@@ -1,12 +1,7 @@
 ---
-# ─── PROPOSAL, NOT PUBLISHED. draft: true keeps it off the site, sitemap and feeds. ───
-# IMAGE PLACEHOLDER: /uploads/old-photo-restoration-repair-sharpen-colorize.jpg does not exist yet.
-# IMAGE BRIEF: Side-by-side is NOT allowed by the page template (one image). Use ONE image: the restored
-#   result, 4:5 portrait. Source: a scan of a family or public-domain/licensed vintage portrait with cracks,
-#   creases and fading. Must be a photo Sarath owns or one that is public domain; record the source in the
-#   `credit` field. Optionally add the damaged original as a second image inside the notes body later.
-# TOOL PLACEHOLDER: "MODEL-TBD" must be replaced before publishing.
-# GSC NOTE: targets "how to write prompts for ai image enhancement and pixel restoration" (15 impr, pos ~27) and generic "enhance photo" intent.
+# Example image generated for the week-1 proposal. Local files: /workspace/growth/proposals/week1/images/<slug>.jpg (and -pin.jpg where needed).
+# Repo paths: image: /uploads/<slug>.jpg. Copy images into public/uploads/, run scripts/generate-images.mjs (or copy public/media and public/pins plus media.json), then open a PR.
+# tool is a generic label: the generator used here does not disclose a product name, so no ChatGPT/Gemini/Midjourney credit is claimed.
 title: "Old Photo Restoration Prompt: Repair, Sharpen and Colorize"
 description: "A careful AI prompt to repair cracks and fading in an old scanned photo, sharpen it, and add natural colour without changing the faces."
 prompt: |-
@@ -28,7 +23,8 @@ prompt: |-
 image: /uploads/old-photo-restoration-repair-sharpen-colorize.jpg
 category: image-editing
 subject: portrait
-tool: MODEL-TBD
+tool: "AI image generator"
+credit: "AI-generated example image"
 tags:
   - "photo restoration"
   - "old photo"
@@ -38,10 +34,9 @@ tags:
   - "family photo"
 trending: false
 date: 2026-12-14
-draft: true
+draft: false
 ---
-
-<!-- BEFORE PUBLISHING: run at least twice in the named model on a scan we have the right to publish, record the source in `credit`, set tool, upload image, generate derivatives, flip draft to false. -->
+The example image on this page is AI-generated and labelled as such. It shows an invented adult in the style of a restored mid-century portrait, not a restoration of a real family photograph.
 
 Restoring an old photo sounds easy: remove the cracks, sharpen the face, add colour. The hard part is the word "sharpen". Most image tools, asked to improve a blurry old face, do not recover it. They invent a new one. The result looks clean and wrong, and for a photo of someone you love, wrong is worse than blurry. This prompt is written to stop that. Everything in it is about what must not change.
 

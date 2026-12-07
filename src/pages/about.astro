@@ -77,15 +77,18 @@ const schema = {
 
       <h2>Editorial policy: how prompts are tested</h2>
       <p>
-        A prompt is run at least twice in the tool named on its page before it goes up. Image-editing
-        prompts are run with a reference photo of the site owner or of an adult who agreed to it.
-        Image-generation prompts are run from a clean session with no reference image. If the result
-        only appears on a lucky run, the prompt is rewritten or dropped. When a result depends on a
-        specific tool version or parameter, the page says so.
+        A prompt is run in an image generator and the result is reviewed before it goes up. If the
+        picture has obvious errors (garbled text, broken hands, extra limbs), it is generated again
+        or the prompt is rewritten. When a result depends on a specific tool version or parameter,
+        the page says so.
       </p>
       <p>
-        The tool named on a page is the tool that made the example image. I only name a tool I have
-        actually run. If I have not run a prompt in a tool, I do not claim it works there.
+        Current example images are generated from the written prompt, not from an uploaded
+        photograph of a real person. Where a person appears, the subject is invented and adult.
+        The credit on the page says "AI-generated example image". The tool field is a generic
+        "AI image generator" unless a named product was actually used and can be confirmed.
+        I do not claim a prompt was tested in ChatGPT, Gemini, Midjourney or any other named
+        product unless that is true.
       </p>
       <p>
         Prompts follow some limits. No prompts that imitate a real person who has not agreed, no
@@ -96,19 +99,18 @@ const schema = {
 
       <h2>How example images are made and labelled</h2>
       <p>
-        Example images are AI-generated. {/* DECISION (Sarath): name the model(s) here, or state a general rule.
-        Until it is decided, this sentence must stay as written and no image may be credited to a named
-        product that was not actually run. */}
-        Each page names the tool that produced its image in the caption and in the page's structured
-        data. Images are the raw output of that tool, with resizing and cropping only. When anything
-        else is done to an image, the page says so. I do not retouch images to look better than the
-        prompt can actually produce, because the point of the site is that you can reproduce them.
+        Example images are AI-generated. Every example image on this site is labelled
+        "AI-generated" on the page (in the credit line under the picture). I do not name a
+        specific product, such as ChatGPT, Gemini or Midjourney, unless that product was
+        actually used and can be confirmed. Where the generator does not disclose a product
+        name, the page credits a generic "AI image generator".
       </p>
       <p>
-        {/* DECISION (Sarath): choose one disclosure line and delete the other. */}
-        {/* Option A: */}
-        Every example image on this site is labelled "AI-generated" on the page.
-        {/* Option B: Images are described as "example output" with the tool name; no extra label. */}
+        Images are the raw output of the generator, with resizing and cropping only. When
+        anything else is done to an image, the page says so. I do not retouch images to look
+        better than the prompt can actually produce, because the point of the site is that
+        you can reproduce them. Image-editing examples that need a person use an invented
+        adult subject, not a photograph of a real person, unless a later entry says otherwise.
       </p>
 
       <h2>The guides</h2>

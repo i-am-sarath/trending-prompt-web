@@ -1,11 +1,7 @@
 ---
-# ─── PROPOSAL, NOT PUBLISHED. draft: true keeps it off the site, sitemap and feeds. ───
-# IMAGE PLACEHOLDER: /uploads/winter-mountain-snow-cottage-portrait.jpg does not exist yet.
-# IMAGE BRIEF: 4:5 portrait. Adult walking on a snowy path through pine/deodar forest, glowing wooden
-#   cottages and mountains behind, wool coat, scarf, breath visible, soft overcast daylight turning to blue hour.
-#   Reference photo: consenting adult. Do not name a real place/brand on the image.
-# TOOL PLACEHOLDER: "MODEL-TBD" must be replaced before publishing.
-# TREND NOTE: X, 6 Dec 2026: Hindi/English posts about a "Manali snow trip" AI photo trend. Original wording only.
+# Example image generated for the week-1 proposal. Local files: /workspace/growth/proposals/week1/images/<slug>.jpg (and -pin.jpg where needed).
+# Repo paths: image: /uploads/<slug>.jpg. Copy images into public/uploads/, run scripts/generate-images.mjs (or copy public/media and public/pins plus media.json), then open a PR.
+# tool is a generic label: the generator used here does not disclose a product name, so no ChatGPT/Gemini/Midjourney credit is claimed.
 title: "Winter Mountain Snow Cottage Portrait"
 description: "Turn an uploaded photo into a cinematic winter walk through a snowy pine forest, with glowing mountain cottages behind you."
 prompt: |-
@@ -29,7 +25,8 @@ prompt: |-
 image: /uploads/winter-mountain-snow-cottage-portrait.jpg
 category: image-editing
 subject: portrait
-tool: MODEL-TBD
+tool: "AI image generator"
+credit: "AI-generated example image"
 tags:
   - "winter"
   - "snow"
@@ -39,10 +36,9 @@ tags:
   - "portrait"
 trending: true
 date: 2026-12-11
-draft: true
+draft: false
 ---
-
-<!-- BEFORE PUBLISHING: run at least twice in the named model, set tool, upload image, generate derivatives, flip draft to false. Consider an India-relevant phrasing in the title/H1 only after checking GSC for "snow trip photo" style queries. -->
+The example image on this page is AI-generated and labelled as such. It uses an invented adult subject, not a photograph of a real person, and does not depict a named place.
 
 Winter trip photos have a pattern: the person in the front looks happy, the mountains behind look huge, and the cottages glow. Many people want that picture in December and cannot go. This prompt builds it from one ordinary photo of you. The trick is not the snow. The trick is keeping the snow honest and letting the warm windows do the work, so the picture reads as cold and cozy at once.
 

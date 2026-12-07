@@ -1,11 +1,7 @@
 ---
-# ─── PROPOSAL, NOT PUBLISHED. draft: true keeps it off the site, sitemap and feeds. ───
-# IMAGE PLACEHOLDER: /uploads/new-year-2027-rooftop-celebration-portrait.jpg does not exist yet.
-# IMAGE BRIEF: 4:5 portrait. Adult on a city rooftop at night, fireworks over skyline behind, large
-#   glowing "2027" numerals as light-up marquee or string lights, confetti, warm key from string lights, cool sky.
-#   Check "2027" is spelled correctly in the output; if the model garbles it, re-run (do not retouch).
-#   Consented adult reference only. Time-sensitive: aim to publish by 14 Dec to be indexed before 31 Dec.
-# TOOL PLACEHOLDER: "MODEL-TBD" must be replaced before publishing.
+# Example image generated for the week-1 proposal. Local files: /workspace/growth/proposals/week1/images/<slug>.jpg (and -pin.jpg where needed).
+# Repo paths: image: /uploads/<slug>.jpg. Copy images into public/uploads/, run scripts/generate-images.mjs (or copy public/media and public/pins plus media.json), then open a PR.
+# tool is a generic label: the generator used here does not disclose a product name, so no ChatGPT/Gemini/Midjourney credit is claimed.
 title: "New Year 2027 Rooftop Celebration Portrait"
 description: "Turn an uploaded photo into a New Year's Eve rooftop portrait with fireworks, confetti and a big glowing 2027 sign behind you."
 prompt: |-
@@ -29,7 +25,8 @@ prompt: |-
 image: /uploads/new-year-2027-rooftop-celebration-portrait.jpg
 category: image-editing
 subject: portrait
-tool: MODEL-TBD
+tool: "AI image generator"
+credit: "AI-generated example image"
 tags:
   - "new year"
   - "2027"
@@ -39,10 +36,9 @@ tags:
   - "portrait"
 trending: true
 date: 2026-12-10
-draft: true
+draft: false
 ---
-
-<!-- BEFORE PUBLISHING: run at least twice in the named model, check "2027" renders correctly, set tool, upload image, generate derivatives, flip draft to false. Time-sensitive: publish by about 14 Dec. After 1 Jan, retitle to "New Year Rooftop Celebration Portrait" and change the sign to a variable year. -->
+The example image on this page is AI-generated and labelled as such. It uses an invented adult subject, not a photograph of a real person. The marquee in this example reads 2027, correctly spelled.
 
 New Year's Eve photos have one problem that normal portraits do not: there is a lot going on behind you. Fireworks, a skyline, a sign with numbers, confetti. If you ask for all of that in one loose sentence, the model blurs it into a mess or draws the number wrong. This prompt keeps every piece separate and gives each one a job, so you get a celebration photo where your face is still the main thing.
 

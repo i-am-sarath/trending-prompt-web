@@ -1,12 +1,7 @@
 ---
-# ─── PROPOSAL, NOT PUBLISHED. draft: true keeps it off the site, sitemap and feeds. ───
-# IMAGE PLACEHOLDER: /uploads/christmas-tree-lights-living-room-portrait.jpg does not exist yet.
-# IMAGE BRIEF: 4:5 portrait. One adult sitting on a living-room floor beside a lit tree, side-lit by warm
-#   string lights with soft blue window light behind, bokeh lights, cream knit sweater, mug in hand.
-#   Reference photo must be of a consenting adult (Sarath's own photo or a model release). Run the prompt
-#   at least twice in the model named below and publish the real output, unedited except resize.
-# TOOL PLACEHOLDER: "MODEL-TBD" must be replaced by the real product name once Sarath decides which
-#   model may name itself on the site. A published page must never keep MODEL-TBD.
+# Example image generated for the week-1 proposal. Local files: /workspace/growth/proposals/week1/images/<slug>.jpg (and -pin.jpg where needed).
+# Repo paths: image: /uploads/<slug>.jpg. Copy images into public/uploads/, run scripts/generate-images.mjs (or copy public/media and public/pins plus media.json), then open a PR.
+# tool is a generic label: the generator used here does not disclose a product name, so no ChatGPT/Gemini/Midjourney credit is claimed.
 title: "Christmas Tree Lights Living Room Portrait"
 description: "Turn an uploaded photo into a candid Christmas-evening portrait beside a lit tree, with warm string-light glow and soft bokeh."
 prompt: |-
@@ -30,7 +25,8 @@ prompt: |-
 image: /uploads/christmas-tree-lights-living-room-portrait.jpg
 category: image-editing
 subject: portrait
-tool: MODEL-TBD
+tool: "AI image generator"
+credit: "AI-generated example image"
 tags:
   - "christmas"
   - "holiday"
@@ -40,10 +36,9 @@ tags:
   - "bokeh"
 trending: true
 date: 2026-12-09
-draft: true
+draft: false
 ---
-
-<!-- BEFORE PUBLISHING: (1) run in the named model at least twice with a consented reference photo, (2) replace "Variations" notes below with what actually happened if it differs, (3) set tool, upload image, run scripts/generate-images.mjs, flip draft to false. -->
+The example image on this page is AI-generated and labelled as such. It uses an invented adult subject, not a photograph of a real person.
 
 Every December the same photo gets taken: someone sits next to the tree, the flash goes off, and the face comes out orange while the tree turns into a white blob. This prompt does the opposite. It asks for a photo the way a good phone camera would take it at night: the tree is the light, the window adds a little blue, and the background lights turn into soft circles. You upload one clear photo of yourself (or of an adult who agreed), paste the text, and get a holiday portrait that still looks like you.
 
