@@ -8,6 +8,10 @@ export type MediaRecord = {
   pinHeight?: number;
   /** Set when the prompt supplies its own pinImage instead of the generated crop. */
   pinImage?: string;
+  /** Set when the prompt supplies a beforeImage. The pack page reads the path. */
+  beforeImage?: string;
+  beforeWidth?: number;
+  beforeHeight?: number;
 };
 
 const media = manifest as Record<string, MediaRecord>;

@@ -76,7 +76,7 @@ const membership = HUBS.filter((item) => inHub(prompt.data, item.slug))
     <time datetime={isoDate(date)}>{formatDate(date)}</time>
   </p>
   <div class="card__actions">
-    <CopyButton text={text} label="Copy" compact />
+    <CopyButton text={text} label="Copy" compact slug={prompt.slug} />
     {showPin && <PinterestSave pageUrl={pageUrl} mediaUrl={pinMedia} description={pinText} compact />}
   </div>
 </article>

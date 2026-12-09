@@ -7,8 +7,10 @@
 /privacy /privacy/ 301
 /terms /terms/ 301
 /blog /blog/ 301
+/packs /packs/ 301
 # Dynamic rules (placeholders match one path segment only, so "/prompts/x/" is not matched = no loop).
 /blog/:slug /blog/:slug/ 301
+/packs/:slug /packs/:slug/ 301
 /prompts/:slug /prompts/:slug/ 301
 /category/:category /category/:category/ 301
 /tag/:tag /tag/:tag/ 301

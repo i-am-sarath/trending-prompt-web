@@ -46,11 +46,13 @@ const twitterImage = new URL(image, Astro.site ?? SITE.url);
 const alt = imageAlt ?? title;
 
 const nav = [
+  { href: '/packs/', label: 'Packs' },
   { href: '/blog', label: 'Blog' },
   { href: '/about', label: 'About' },
 ];
 
 const legal = [
+  { href: '/packs/', label: 'Packs' },
   { href: '/about', label: 'About' },
   { href: '/blog', label: 'Blog' },
   { href: '/privacy', label: 'Privacy' },
@@ -135,6 +137,7 @@ const current = (href: string) =>
         <details class="nav-drawer">
           <summary>Menu</summary>
           <div class="nav-drawer__panel">
+            <a href="/packs/">Packs</a>
             <a href="/blog">Blog</a>
             <a href="/about">About</a>
             <a href="/contact">Contact</a>
@@ -170,6 +173,10 @@ const current = (href: string) =>
       </div>
     </footer>
 
+    <script>
+      import { initPromptActions } from '../scripts/prompt-actions';
+      initPromptActions();
+    </script>
     <script>
       const siteQ = document.querySelector<HTMLInputElement>('#site-q');
 

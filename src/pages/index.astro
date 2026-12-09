@@ -2,12 +2,14 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FilterableGrid from '../components/FilterableGrid.astro';
 import PromptCard from '../components/PromptCard.astro';
-import { promptsInHub, publishedPosts, publishedPrompts } from '../lib/content';
+import { promptsInHub, promptsInPack, publishedPacks, publishedPosts, publishedPrompts } from '../lib/content';
+import { mediaUrl } from '../lib/images';
 import { formatDate, isoDate } from '../lib/prompt';
 import { absolute, SITE } from '../lib/site';
 import { HUBS } from '../lib/taxonomy';
 
 const prompts = await publishedPrompts();
+const packs = await publishedPacks();
 const posts = (await publishedPosts()).slice(0, 4);
 const freshStamp = prompts[0] ? isoDate(prompts[0].data.date) : '';
 const trending = prompts.filter((prompt) => prompt.data.trending);
@@ -52,7 +54,7 @@ const schema = [
       Image generation, image editing, ChatGPT, Claude, Grok, Gemini, Midjourney, and other agents.
       Every entry is the exact prompt plus the example output, ready to copy.
     </p>
-    <p class="hero__count">{prompts.length} prompts · <a href="/blog">guides</a></p>
+    <p class="hero__count">{prompts.length} prompts · <a href="/packs/">packs</a> · <a href="/blog">guides</a></p>
   </section>
 
   <section class="shell section" aria-labelledby="categories-heading">
@@ -74,6 +76,30 @@ const schema = [
       })}
     </ul>
   </section>
+
+  {packs.length > 0 && (
+    <section class="shell section" aria-labelledby="packs-heading">
+      <div class="section__head">
+        <h2 id="packs-heading" class="section__title section__title--display">Packs</h2>
+        <a class="backlink" href="/packs/">All packs</a>
+      </div>
+      <div class="pack-teasers">
+        {packs.map((pack) => {
+          const cover = promptsInPack(pack, prompts)[0];
+          return (
+            <a class="pack-teaser" href={`/packs/${pack.slug}/`}>
+              <img src={mediaUrl(cover.slug)} alt="" width="800" height="1000" loading="lazy" decoding="async" />
+              <span class="pack-teaser__body">
+                <span class="pack-teaser__title">{pack.data.title}</span>
+                <span class="pack-teaser__dek">{pack.data.description}</span>
+                <span class="pack-teaser__count">{pack.data.prompts.length} {pack.data.prompts.length === 1 ? 'prompt' : 'prompts'}</span>
+              </span>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+  )}
 
   {trending.length > 0 && (
     <section class="shell section" id="trending" data-curated aria-labelledby="trending-heading">

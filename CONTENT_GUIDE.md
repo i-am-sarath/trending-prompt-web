@@ -47,6 +47,7 @@ Optional notes. This markdown is rendered on the prompt page under "Notes on thi
 | `prompt` | yes | The exact model input. Use `prompt: \|-` when it has more than one line. Do not paraphrase. |
 | `image` | yes | Example output. See images below. |
 | `pinImage` | no | Your own 2:3 Pinterest image. Omit it to let the build crop one. |
+| `beforeImage` | no | Optional "before" photo for pack pages, a path under `/uploads/`. When a pack includes this prompt, the page shows the before photo next to the example. Omit it and the pack shows only the example. Run `node scripts/generate-images.mjs` after adding one so the build can check the file. |
 | `category` | yes | One of the hub slugs in the list below. |
 | `subject` | no | Topic archive such as `portrait` or `product`. Lowercase, hyphenated, and not a hub slug. Keeps `/category/<subject>/` working. |
 | `tool` | yes | `ChatGPT`, `Claude`, `Grok`, `Gemini`, `Midjourney`, or another product name. |
@@ -103,6 +104,12 @@ pinImage: /uploads/red-noir-portrait-pin.jpg
 
 `pinImage` must also live under `/uploads/` and must exist when `draft` is not `true`.
 
+`beforeImage` is the same kind of path. It is only shown on pack pages, as the "before" half of a pair. The example image stays the "after". A published prompt with `beforeImage` set fails the build until `node scripts/generate-images.mjs` has recorded that path.
+
+### URLs
+
+The public address of a prompt is `https://trendingprompt.org/prompts/<slug>/`, with the trailing slash. That is the canonical URL in the sitemap. A request without the slash is permanently redirected to the slashed form. Pins, bios and anywhere else you paste a link should use the slashed URL. Do not rename the file: the slug is the filename, passed through the site's slug rules (an em dash in an older filename becomes a double hyphen).
+
 ### Naming
 
 - Slug: lowercase English, digits, and hyphens. `red-noir-portrait`, not `Red Noir`.
@@ -139,6 +146,14 @@ Link a category like this:
 [Gemini prompts](/category/gemini/)
 ```
 
+To embed the prompt itself — the example, the full text, and the copy / ChatGPT / Gemini buttons — put this on its own line in the body, with blank lines around it:
+
+```
+{{prompt:90s-yearbook-portrait}}
+```
+
+The value is the URL slug (`/prompts/<slug>/`), not a title. An unknown or draft slug fails the build. The same line works in a prompt's notes.
+
 ### Fields
 
 | Field | Required | What to put |
@@ -156,6 +171,37 @@ Link a category like this:
 Write the body in markdown. Use `##` headings; the page builds a table of contents from them. Link out to the prompt pages and category hubs you mention. Those links are how guides and prompts point at each other.
 
 Images inside a post can use a normal markdown image pointed at `/uploads/...`.
+
+## Pack
+
+A pack is a page that lists several prompts for one theme: each prompt's image (and a before photo when the prompt has `beforeImage`), the prompt text, and the same copy / ChatGPT / Gemini buttons as the prompt page.
+
+Create `src/content/packs/<slug>.md`. The filename is the URL: `christmas-prompts.md` is `https://trendingprompt.org/packs/christmas-prompts/`.
+
+```md
+---
+title: "Christmas prompts"
+description: "One or two sentences, 40–220 characters. This is the meta description."
+date: 2026-12-09
+prompts:
+  - christmas-tree-lights-living-room-portrait
+  - winter-mountain-snow-cottage-portrait
+draft: false
+---
+
+A short introduction. This markdown is shown above the prompts.
+```
+
+| Field | Required | What to put |
+| --- | --- | --- |
+| `title` | yes | Name of the pack. |
+| `description` | yes | One or two sentences, 40–220 characters. Meta description. |
+| `date` | yes | `YYYY-MM-DD`. Newest packs are listed first. |
+| `prompts` | yes | URL slugs, in the order they should appear. Each one must be a published prompt. |
+| `image` | no | Social image under `/uploads/` or `/media/`. Omit it to use the first prompt's display image. |
+| `draft` | no | `true` hides the pack from the site and the sitemap. |
+
+Adding a pack is this file. No template, no component, no sitemap edit. The index is `/packs/`.
 
 ## Check before you push
 

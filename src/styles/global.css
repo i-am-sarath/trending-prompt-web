@@ -1255,3 +1255,190 @@ body[data-filtering='true'] [data-curated] { display: none; }
 }
 .footer__hubs a { color: var(--ash); }
 .footer__hubs a:hover { color: var(--klein); }
+
+/* ---------- Use this prompt: copy, ChatGPT, Gemini ---------- */
+
+.prompt-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1.15rem;
+}
+.prompt-actions .btn {
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  font-size: 0.95rem;
+}
+.prompt-source { display: none; }
+
+@media (min-width: 540px) {
+  .prompt-actions { flex-direction: row; flex-wrap: wrap; }
+  .prompt-actions .btn--copy { flex: 1 1 100%; }
+  .prompt-actions .btn--open { flex: 1 1 12rem; width: auto; }
+}
+
+.toast {
+  position: fixed;
+  z-index: 80;
+  left: 50%;
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(0.4rem);
+  max-width: min(92vw, 22rem);
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.95rem;
+  line-height: 1.35;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.toast[data-show='true'] { opacity: 1; transform: translateX(-50%); }
+
+.pack-links { margin-top: 0.85rem; color: var(--ash); }
+.pack-links a {
+  color: var(--klein);
+  margin-left: 0.45rem;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ---------- Packs ---------- */
+
+.pack-teasers {
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 720px) {
+  .pack-teasers { grid-template-columns: 1fr 1fr; }
+}
+.pack-teaser {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: center;
+  padding: 0.7rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--panel);
+}
+.pack-teaser img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 4px;
+  background: var(--mount);
+}
+.pack-teaser__title {
+  display: block;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.pack-teaser:hover .pack-teaser__title { color: var(--klein); }
+.pack-teaser__dek {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--ash);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+.pack-teaser__count {
+  display: block;
+  margin-top: 0.45rem;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ash);
+}
+
+.pack-intro { margin-top: 1.25rem; }
+.pack-list { display: flex; flex-direction: column; gap: 2.75rem; margin-top: 2rem; }
+.pack-item {
+  display: grid;
+  gap: 1.15rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule);
+}
+@media (min-width: 900px) {
+  .pack-item { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); align-items: start; }
+  .pack-item__media { position: sticky; top: 5rem; }
+}
+.pack-item__title {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.pack-item__title a:hover { color: var(--klein); }
+.pack-item figcaption {
+  margin-top: 0.4rem;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ash);
+}
+.pack-item__prompt {
+  margin-top: 0.9rem;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 0.95rem 1.05rem;
+}
+.pair { display: grid; gap: 0.65rem; }
+@media (min-width: 640px) {
+  .pair--split { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------- Prompt card embedded in a guide ---------- */
+
+.embed {
+  margin-block: 1.5rem;
+  padding: 0.85rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--panel);
+}
+.embed__media { display: block; }
+.embed__media img,
+.prose .embed__media img {
+  width: 100%;
+  max-height: 22rem;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-inline: 0;
+}
+.embed__title {
+  font-size: 1.15rem;
+  font-weight: 650;
+  line-height: 1.25;
+  margin-top: 0.8rem;
+}
+.prose .embed__title { margin-top: 0.8rem; margin-bottom: 0; }
+.embed__dek,
+.prose .embed__dek {
+  margin-block: 0.4rem 0;
+  color: var(--ash);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+.embed__prompt,
+.prose .embed__prompt {
+  max-height: 16rem;
+  overflow: auto;
+  margin-top: 0.8rem;
+}
+.prose .prompt-actions { margin-top: 0.85rem; }
+.prose .prompt-actions a.btn {
+  color: var(--ink);
+  text-decoration: none;
+}
+.prose .prompt-actions a.btn:hover { text-decoration: none; }

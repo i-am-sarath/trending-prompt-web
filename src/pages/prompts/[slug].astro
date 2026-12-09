@@ -1,9 +1,10 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PromptActions from '../../components/PromptActions.astro';
 import PromptCard from '../../components/PromptCard.astro';
 import PromptSpecimen from '../../components/PromptSpecimen.astro';
 import PinterestSave from '../../components/PinterestSave.astro';
-import { publishedPosts, publishedPrompts, relatedPosts, relatedPrompts, subjectsOf } from '../../lib/content';
+import { publishedPacks, publishedPosts, publishedPrompts, relatedPosts, relatedPrompts, subjectsOf } from '../../lib/content';
 import { mediaRecord, mediaUrl, pinUrl } from '../../lib/images';
 import { excerpt, formatDate, isoDate } from '../../lib/prompt';
 import { absolute, CREATOR, SITE } from '../../lib/site';
@@ -25,6 +26,7 @@ const { Content } = await entry.render();
 const hasNotes = entry.body.trim().length > 0;
 const related = relatedPrompts(entry, prompts);
 const guides = relatedPosts(entry, posts);
+const packs = (await publishedPacks()).filter((pack) => pack.data.prompts.includes(entry.slug));
 const subjects = subjectsOf(prompts);
 const hubLabel = categoryLabel(category);
 const toolSlug = toolHub(tool);
@@ -155,8 +157,16 @@ const schema = [
           </div>
         )}
         {credit && <p class="credit">Credit: {credit}</p>}
+        {packs.length > 0 && (
+          <p class="pack-links">
+            In {packs.length === 1 ? 'pack' : 'packs'}:
+            {packs.map((pack) => <a href={`/packs/${pack.slug}/`}>{pack.data.title}</a>)}
+          </p>
+        )}
 
-        <PromptSpecimen prompt={prompt} filename={entry.slug} collapsible={false}>
+        <PromptActions prompt={prompt} slug={entry.slug} />
+
+        <PromptSpecimen prompt={prompt} filename={entry.slug} collapsible={false} showCopy={false}>
           {showPin && pinSrc && (
             <PinterestSave slot="actions" pageUrl={pageUrl} mediaUrl={absolute(pinSrc)} description={pinText} />
           )}
