@@ -93,7 +93,14 @@ const schema = [
               {before ? (
                 <div class="pair pair--split">
                   <figure>
-                    <img src={before} alt={`Photo before ${entry.data.title}`} loading="lazy" decoding="async" />
+                    <img
+                      src={before}
+                      alt={`Photo before ${entry.data.title}`}
+                      width={media?.beforeWidth}
+                      height={media?.beforeHeight}
+                      loading="lazy"
+                      decoding="async"
+                    />
                     <figcaption>Before</figcaption>
                   </figure>
                   <figure>
