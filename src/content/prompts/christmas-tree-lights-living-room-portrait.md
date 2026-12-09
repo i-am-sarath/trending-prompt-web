@@ -23,6 +23,7 @@ prompt: |-
 
   FINAL RESULT: It should look like a real photo from a family album. Avoid plastic skin, extra fingers, text, logos, watermarks, snow globes, cartoon elements, and an oversaturated orange cast.
 image: /uploads/christmas-tree-lights-living-room-portrait.jpg
+beforeImage: /uploads/christmas-tree-lights-living-room-portrait-before.jpg
 category: image-editing
 subject: portrait
 tool: "AI image generator"

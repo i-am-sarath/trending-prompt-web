@@ -23,6 +23,7 @@ prompt: |-
 
   FINAL RESULT: It should look like a real photo taken on a winter trip. Avoid fake-looking glitter snow, extra fingers, plastic skin, text, logos, signs with writing, watermarks, and a blue face.
 image: /uploads/winter-mountain-snow-cottage-portrait.jpg
+beforeImage: /uploads/winter-mountain-snow-cottage-portrait-before.jpg
 category: image-editing
 subject: portrait
 tool: "AI image generator"

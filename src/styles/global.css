@@ -559,6 +559,16 @@ button { font: inherit; color: inherit; }
   margin-inline: auto;
 }
 
+.entry__pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+  align-items: start;
+}
+.entry__pair .plinth { padding: 0.35rem; }
+.entry__pair .plinth__img { max-height: min(70vh, 640px); }
+.entry__pair .entry__caption { text-align: center; }
+
 @media (min-width: 1000px) {
   .entry__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
   .entry__media { position: sticky; top: 5rem; }

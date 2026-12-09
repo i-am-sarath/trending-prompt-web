@@ -21,7 +21,7 @@ const posts = await publishedPosts();
 const entry = prompts.find((prompt) => prompt.slug === slug);
 if (!entry) throw new Error(`Missing prompt ${slug}`);
 
-const { title, prompt, description, category, tool, subject, tags, date, credit, trending, pinImage } = entry.data;
+const { title, prompt, description, category, tool, subject, tags, date, credit, trending, pinImage, beforeImage } = entry.data;
 const { Content } = await entry.render();
 const hasNotes = entry.body.trim().length > 0;
 const related = relatedPrompts(entry, prompts);
@@ -39,6 +39,26 @@ const ogWidth = showPin ? (display.pinWidth ?? display.width) : display.width;
 const ogHeight = showPin ? (display.pinHeight ?? display.height) : display.height;
 const pinText = `${title}. ${description} ${excerpt(prompt, 160)}`.slice(0, 500);
 const fresh = prompts[0] ? isoDate(date) === isoDate(prompts[0].data.date) : false;
+const creditText = credit ?? 'AI-generated example image';
+const afterSrc = mediaUrl(entry.slug);
+const beforeSrc = beforeImage;
+
+const imageObject = (name: string, contentUrl: string, width?: number, height?: number) => ({
+  '@context': 'https://schema.org',
+  '@type': 'ImageObject',
+  name,
+  description,
+  contentUrl: absolute(contentUrl),
+  ...(width ? { width } : {}),
+  ...(height ? { height } : {}),
+  datePublished: isoDate(date),
+  creditText,
+  creator: CREATOR,
+  copyrightNotice: SITE.copyrightNotice,
+  license: SITE.licenseUrl,
+  acquireLicensePage: SITE.acquireLicenseUrl,
+  isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url },
+});
 
 const schema = [
   {
@@ -52,9 +72,13 @@ const schema = [
     datePublished: isoDate(date),
     inLanguage: 'en',
     isAccessibleForFree: true,
-    image: [absolute(mediaUrl(entry.slug)), ...(pinSrc ? [absolute(pinSrc)] : [])],
-    thumbnailUrl: absolute(mediaUrl(entry.slug)),
-    creditText: credit,
+    image: [
+      absolute(afterSrc),
+      ...(beforeSrc ? [absolute(beforeSrc)] : []),
+      ...(pinSrc ? [absolute(pinSrc)] : []),
+    ],
+    thumbnailUrl: absolute(afterSrc),
+    creditText,
     creator: CREATOR,
     publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
     copyrightHolder: CREATOR,
@@ -64,22 +88,10 @@ const schema = [
     mainEntityOfPage: pageUrl,
     ...(tool ? { about: { '@type': 'SoftwareApplication', name: tool } } : {}),
   },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'ImageObject',
-    name: title,
-    description,
-    contentUrl: absolute(mediaUrl(entry.slug)),
-    width: display.width,
-    height: display.height,
-    datePublished: isoDate(date),
-    creditText: credit ?? `${SITE.name} (${tool})`,
-    creator: CREATOR,
-    copyrightNotice: SITE.copyrightNotice,
-    license: SITE.licenseUrl,
-    acquireLicensePage: SITE.acquireLicenseUrl,
-    isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url },
-  },
+  imageObject(`${title} example`, afterSrc, display.width, display.height),
+  ...(beforeSrc
+    ? [imageObject(`${title} before`, beforeSrc, display.beforeWidth, display.beforeHeight)]
+    : []),
   {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -94,7 +106,7 @@ const schema = [
 <BaseLayout
   title={`${title} — AI prompt for ${tool ?? 'image generation'}`}
   description={excerpt(description, 155)}
-  image={mediaUrl(entry.slug)}
+  image={afterSrc}
   pinImage={showPin ? pinSrc : undefined}
   ogWidth={ogWidth}
   ogHeight={ogHeight}
@@ -102,7 +114,7 @@ const schema = [
   ogType="article"
   publishedTime={isoDate(date)}
   author={SITE.name}
-  preloadImage={mediaUrl(entry.slug)}
+  preloadImage={afterSrc}
   schema={schema}
 >
   <article class="shell entry">
@@ -115,23 +127,58 @@ const schema = [
     </nav>
 
     <div class="entry__grid">
-      <figure class="entry__media">
-        <div class="plinth">
-          <img
-            class="plinth__img"
-            src={mediaUrl(entry.slug)}
-            alt={`${title} example output`}
-            width={display.width}
-            height={display.height}
-            fetchpriority="high"
-            decoding="async"
-            data-pin-media={pinSrc ? absolute(pinSrc) : undefined}
-            data-pin-url={pageUrl}
-            data-pin-description={pinText}
-          />
+      {beforeSrc ? (
+        <div class="entry__media entry__pair">
+          <figure>
+            <div class="plinth">
+              <img
+                class="plinth__img"
+                src={beforeSrc}
+                alt={`Before: the photo used for ${title}`}
+                width={display.beforeWidth}
+                height={display.beforeHeight}
+                decoding="async"
+              />
+            </div>
+            <figcaption class="entry__caption">Before</figcaption>
+          </figure>
+          <figure>
+            <div class="plinth">
+              <img
+                class="plinth__img"
+                src={afterSrc}
+                alt={`After: ${title} example output`}
+                width={display.width}
+                height={display.height}
+                fetchpriority="high"
+                decoding="async"
+                data-pin-media={pinSrc ? absolute(pinSrc) : undefined}
+                data-pin-url={pageUrl}
+                data-pin-description={pinText}
+              />
+            </div>
+            <figcaption class="entry__caption">After</figcaption>
+          </figure>
         </div>
-        <figcaption class="entry__caption">Example output{tool ? ` · ${tool}` : ''}</figcaption>
-      </figure>
+      ) : (
+        <figure class="entry__media">
+          <div class="plinth">
+            <img
+              class="plinth__img"
+              src={afterSrc}
+              alt={`${title} example output`}
+              width={display.width}
+              height={display.height}
+              fetchpriority="high"
+              decoding="async"
+              data-pin-media={pinSrc ? absolute(pinSrc) : undefined}
+              data-pin-url={pageUrl}
+              data-pin-description={pinText}
+            />
+          </div>
+          <figcaption class="entry__caption">Example output{tool ? ` · ${tool}` : ''}</figcaption>
+        </figure>
+      )}
 
       <div>
         <h1 class="entry__title">{title}</h1>

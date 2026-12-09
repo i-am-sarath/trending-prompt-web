@@ -32,14 +32,64 @@
     "height": 1600,
     "pin": true,
     "pinWidth": 1000,
-    "pinHeight": 1500
+    "pinHeight": 1500,
+    "beforeImage": "/uploads/blue-ballpoint-graph-paper-sketch-before.jpg",
+    "beforeWidth": 1200,
+    "beforeHeight": 1600
+  },
+  "ccd-camera-filter-photo-prompt": {
+    "width": 1200,
+    "height": 1600,
+    "pin": true,
+    "pinWidth": 1000,
+    "pinHeight": 1500,
+    "pinImage": "/uploads/ccd-camera-filter-photo-prompt-pin.jpg",
+    "beforeImage": "/uploads/ccd-camera-filter-photo-prompt-before.jpg",
+    "beforeWidth": 1200,
+    "beforeHeight": 1600
+  },
+  "ccd-camera-night-market-street-prompt": {
+    "width": 1200,
+    "height": 1600,
+    "pin": true,
+    "pinWidth": 1000,
+    "pinHeight": 1500,
+    "pinImage": "/uploads/ccd-camera-night-market-street-prompt-pin.jpg",
+    "beforeImage": "/uploads/ccd-camera-night-market-street-prompt-before.jpg",
+    "beforeWidth": 1200,
+    "beforeHeight": 1600
+  },
+  "ccd-camera-summer-vacation-snapshot-prompt": {
+    "width": 1200,
+    "height": 1600,
+    "pin": true,
+    "pinWidth": 1000,
+    "pinHeight": 1500,
+    "pinImage": "/uploads/ccd-camera-summer-vacation-snapshot-prompt-pin.jpg",
+    "beforeImage": "/uploads/ccd-camera-summer-vacation-snapshot-prompt-before.jpg",
+    "beforeWidth": 1200,
+    "beforeHeight": 1600
+  },
+  "ccd-digicam-birthday-party-flash-prompt": {
+    "width": 1200,
+    "height": 1600,
+    "pin": true,
+    "pinWidth": 1000,
+    "pinHeight": 1500,
+    "pinImage": "/uploads/ccd-digicam-birthday-party-flash-prompt-pin.jpg",
+    "beforeImage": "/uploads/ccd-digicam-birthday-party-flash-prompt-before.jpg",
+    "beforeWidth": 1200,
+    "beforeHeight": 1600
   },
   "christmas-tree-lights-living-room-portrait": {
     "width": 1200,
     "height": 1600,
     "pin": true,
     "pinWidth": 1000,
-    "pinHeight": 1500
+    "pinHeight": 1500,
+    "beforeImage": "/uploads/christmas-tree-lights-living-room-portrait-before.jpg",
+    "beforeWidth": 1200,
+    "beforeHeight": 1600
   },
   "collectible-action-figure--blister-pack-edition": {
     "width": 1024,
@@ -67,9 +117,23 @@
     "height": 1600,
     "pin": true,
     "pinWidth": 1000,
-    "pinHeight": 1500
+    "pinHeight": 1500,
+    "beforeImage": "/uploads/enchanted-forest-knight-before.jpg",
+    "beforeWidth": 1200,
+    "beforeHeight": 1600
   },
-  "golden-hour-caf\u00e9-motion-portrait": {
+  "found-footage-night-vision-camcorder-photo-prompt": {
+    "width": 1200,
+    "height": 1600,
+    "pin": true,
+    "pinWidth": 1000,
+    "pinHeight": 1500,
+    "pinImage": "/uploads/found-footage-night-vision-camcorder-photo-prompt-pin.jpg",
+    "beforeImage": "/uploads/found-footage-night-vision-camcorder-photo-prompt-before.jpg",
+    "beforeWidth": 1200,
+    "beforeHeight": 1600
+  },
+  "golden-hour-café-motion-portrait": {
     "width": 1122,
     "height": 1402,
     "pin": true,
@@ -89,7 +153,98 @@
     "pin": true,
     "pinWidth": 1000,
     "pinHeight": 1500,
-    "pinImage": "/uploads/holiday-collector-edition-action-figure-gift-set-pin.jpg"
+    "pinImage": "/uploads/holiday-collector-edition-action-figure-gift-set-pin.jpg",
+    "beforeImage": "/uploads/holiday-collector-edition-action-figure-gift-set-before.jpg",
+    "beforeWidth": 1200,
+    "beforeHeight": 1600
+  },
+  "iphone-bike-ride-motion-blur-prompt": {
+    "width": 1200,
+    "height": 1600,
+    "pin": true,
+    "pinWidth": 1000,
+    "pinHeight": 1500,
+    "pinImage": "/uploads/iphone-bike-ride-motion-blur-prompt-pin.jpg",
+    "beforeImage": "/uploads/iphone-bike-ride-motion-blur-prompt-before.jpg",
+    "beforeWidth": 1200,
+    "beforeHeight": 1600
+  },
+  "iphone-candid-laugh-motion-blur-prompt": {
+    "width": 1200,
+    "height": 1600,
+    "pin": true,
+    "pinWidth": 1000,
+    "pinHeight": 1500,
+    "pinImage": "/uploads/iphone-candid-laugh-motion-blur-prompt-pin.jpg",
+    "beforeImage": "/uploads/iphone-candid-laugh-motion-blur-prompt-before.jpg",
+    "beforeWidth": 1200,
+    "beforeHeight": 1600
+  },
+  "iphone-car-window-night-lights-blur-prompt": {
+    "width": 1200,
+    "height": 1600,
+    "pin": true,
+    "pinWidth": 1000,
+    "pinHeight": 1500,
+    "pinImage": "/uploads/iphone-car-window-night-lights-blur-prompt-pin.jpg",
+    "beforeImage": "/uploads/iphone-car-window-night-lights-blur-prompt-before.jpg",
+    "beforeWidth": 1200,
+    "beforeHeight": 1600
+  },
+  "iphone-motion-blur-selfie-prompt": {
+    "width": 1200,
+    "height": 1600,
+    "pin": true,
+    "pinWidth": 1000,
+    "pinHeight": 1500,
+    "pinImage": "/uploads/iphone-motion-blur-selfie-prompt-pin.jpg",
+    "beforeImage": "/uploads/iphone-motion-blur-selfie-prompt-before.jpg",
+    "beforeWidth": 1200,
+    "beforeHeight": 1600
+  },
+  "iphone-night-flash-motion-blur-street-prompt": {
+    "width": 1200,
+    "height": 1600,
+    "pin": true,
+    "pinWidth": 1000,
+    "pinHeight": 1500,
+    "pinImage": "/uploads/iphone-night-flash-motion-blur-street-prompt-pin.jpg",
+    "beforeImage": "/uploads/iphone-night-flash-motion-blur-street-prompt-before.jpg",
+    "beforeWidth": 1200,
+    "beforeHeight": 1600
+  },
+  "iphone-panning-motion-blur-prompt": {
+    "width": 1200,
+    "height": 1600,
+    "pin": true,
+    "pinWidth": 1000,
+    "pinHeight": 1500,
+    "pinImage": "/uploads/iphone-panning-motion-blur-prompt-pin.jpg",
+    "beforeImage": "/uploads/iphone-panning-motion-blur-prompt-before.jpg",
+    "beforeWidth": 1200,
+    "beforeHeight": 1600
+  },
+  "iphone-slow-shutter-ghost-trail-prompt": {
+    "width": 1200,
+    "height": 1600,
+    "pin": true,
+    "pinWidth": 1000,
+    "pinHeight": 1500,
+    "pinImage": "/uploads/iphone-slow-shutter-ghost-trail-prompt-pin.jpg",
+    "beforeImage": "/uploads/iphone-slow-shutter-ghost-trail-prompt-before.jpg",
+    "beforeWidth": 1200,
+    "beforeHeight": 1600
+  },
+  "iphone-spinning-twirl-motion-blur-prompt": {
+    "width": 1200,
+    "height": 1600,
+    "pin": true,
+    "pinWidth": 1000,
+    "pinHeight": 1500,
+    "pinImage": "/uploads/iphone-spinning-twirl-motion-blur-prompt-pin.jpg",
+    "beforeImage": "/uploads/iphone-spinning-twirl-motion-blur-prompt-before.jpg",
+    "beforeWidth": 1200,
+    "beforeHeight": 1600
   },
   "levitating-sneaker-splash-shot": {
     "width": 1600,
@@ -115,7 +270,21 @@
     "height": 1600,
     "pin": true,
     "pinWidth": 1000,
-    "pinHeight": 1500
+    "pinHeight": 1500,
+    "beforeImage": "/uploads/new-year-2027-rooftop-celebration-portrait-before.jpg",
+    "beforeWidth": 1200,
+    "beforeHeight": 1600
+  },
+  "night-vision-filter-photo-prompt": {
+    "width": 1200,
+    "height": 1600,
+    "pin": true,
+    "pinWidth": 1000,
+    "pinHeight": 1500,
+    "pinImage": "/uploads/night-vision-filter-photo-prompt-pin.jpg",
+    "beforeImage": "/uploads/night-vision-filter-photo-prompt-before.jpg",
+    "beforeWidth": 1200,
+    "beforeHeight": 1600
   },
   "old-money-porsche-editorial": {
     "width": 1086,
@@ -129,7 +298,10 @@
     "height": 1600,
     "pin": true,
     "pinWidth": 1000,
-    "pinHeight": 1500
+    "pinHeight": 1500,
+    "beforeImage": "/uploads/old-photo-restoration-repair-sharpen-colorize-before.jpg",
+    "beforeWidth": 1200,
+    "beforeHeight": 1600
   },
   "polaroid-with-my-younger-self": {
     "width": 1073,
@@ -145,12 +317,78 @@
     "pinWidth": 1000,
     "pinHeight": 1500
   },
+  "red-brake-light-night-car-portrait-prompt": {
+    "width": 1200,
+    "height": 1600,
+    "pin": true,
+    "pinWidth": 1000,
+    "pinHeight": 1500,
+    "pinImage": "/uploads/red-brake-light-night-car-portrait-prompt-pin.jpg",
+    "beforeImage": "/uploads/red-brake-light-night-car-portrait-prompt-before.jpg",
+    "beforeWidth": 1200,
+    "beforeHeight": 1600
+  },
+  "red-gel-studio-fashion-portrait-prompt": {
+    "width": 1200,
+    "height": 1600,
+    "pin": true,
+    "pinWidth": 1000,
+    "pinHeight": 1500,
+    "pinImage": "/uploads/red-gel-studio-fashion-portrait-prompt-pin.jpg",
+    "beforeImage": "/uploads/red-gel-studio-fashion-portrait-prompt-before.jpg",
+    "beforeWidth": 1200,
+    "beforeHeight": 1600
+  },
   "red-gradient-panning-silhouette": {
     "width": 1448,
     "height": 1086,
     "pin": true,
     "pinWidth": 1000,
     "pinHeight": 1500
+  },
+  "red-led-strip-bedroom-selfie-prompt": {
+    "width": 1200,
+    "height": 1600,
+    "pin": true,
+    "pinWidth": 1000,
+    "pinHeight": 1500,
+    "pinImage": "/uploads/red-led-strip-bedroom-selfie-prompt-pin.jpg",
+    "beforeImage": "/uploads/red-led-strip-bedroom-selfie-prompt-before.jpg",
+    "beforeWidth": 1200,
+    "beforeHeight": 1600
+  },
+  "red-light-filter-portrait-prompt": {
+    "width": 1200,
+    "height": 1600,
+    "pin": true,
+    "pinWidth": 1000,
+    "pinHeight": 1500,
+    "pinImage": "/uploads/red-light-filter-portrait-prompt-pin.jpg",
+    "beforeImage": "/uploads/red-light-filter-portrait-prompt-before.jpg",
+    "beforeWidth": 1200,
+    "beforeHeight": 1600
+  },
+  "red-monochrome-portrait-prompt": {
+    "width": 1200,
+    "height": 1600,
+    "pin": true,
+    "pinWidth": 1000,
+    "pinHeight": 1500,
+    "pinImage": "/uploads/red-monochrome-portrait-prompt-pin.jpg",
+    "beforeImage": "/uploads/red-monochrome-portrait-prompt-before.jpg",
+    "beforeWidth": 1200,
+    "beforeHeight": 1600
+  },
+  "red-neon-sign-portrait-prompt": {
+    "width": 1200,
+    "height": 1600,
+    "pin": true,
+    "pinWidth": 1000,
+    "pinHeight": 1500,
+    "pinImage": "/uploads/red-neon-sign-portrait-prompt-pin.jpg",
+    "beforeImage": "/uploads/red-neon-sign-portrait-prompt-before.jpg",
+    "beforeWidth": 1200,
+    "beforeHeight": 1600
   },
   "red-noir-cinematic-portrait": {
     "width": 1194,
@@ -159,6 +397,28 @@
     "pinWidth": 1000,
     "pinHeight": 1500
   },
+  "red-rim-light-dark-portrait-prompt": {
+    "width": 1200,
+    "height": 1600,
+    "pin": true,
+    "pinWidth": 1000,
+    "pinHeight": 1500,
+    "pinImage": "/uploads/red-rim-light-dark-portrait-prompt-pin.jpg",
+    "beforeImage": "/uploads/red-rim-light-dark-portrait-prompt-before.jpg",
+    "beforeWidth": 1200,
+    "beforeHeight": 1600
+  },
+  "red-stage-light-concert-portrait-prompt": {
+    "width": 1200,
+    "height": 1600,
+    "pin": true,
+    "pinWidth": 1000,
+    "pinHeight": 1500,
+    "pinImage": "/uploads/red-stage-light-concert-portrait-prompt-pin.jpg",
+    "beforeImage": "/uploads/red-stage-light-concert-portrait-prompt-before.jpg",
+    "beforeWidth": 1200,
+    "beforeHeight": 1600
+  },
   "stillness-in-the-city": {
     "width": 1023,
     "height": 1537,
@@ -166,11 +426,36 @@
     "pinWidth": 1000,
     "pinHeight": 1500
   },
+  "trail-camera-night-photo-prompt": {
+    "width": 1200,
+    "height": 1600,
+    "pin": true,
+    "pinWidth": 1000,
+    "pinHeight": 1500,
+    "pinImage": "/uploads/trail-camera-night-photo-prompt-pin.jpg",
+    "beforeImage": "/uploads/trail-camera-night-photo-prompt-before.jpg",
+    "beforeWidth": 1200,
+    "beforeHeight": 1600
+  },
   "winter-mountain-snow-cottage-portrait": {
     "width": 1200,
     "height": 1600,
     "pin": true,
     "pinWidth": 1000,
-    "pinHeight": 1500
+    "pinHeight": 1500,
+    "beforeImage": "/uploads/winter-mountain-snow-cottage-portrait-before.jpg",
+    "beforeWidth": 1200,
+    "beforeHeight": 1600
+  },
+  "y2k-direct-flash-night-selfie-prompt": {
+    "width": 1200,
+    "height": 1600,
+    "pin": true,
+    "pinWidth": 1000,
+    "pinHeight": 1500,
+    "pinImage": "/uploads/y2k-direct-flash-night-selfie-prompt-pin.jpg",
+    "beforeImage": "/uploads/y2k-direct-flash-night-selfie-prompt-before.jpg",
+    "beforeWidth": 1200,
+    "beforeHeight": 1600
   }
 }

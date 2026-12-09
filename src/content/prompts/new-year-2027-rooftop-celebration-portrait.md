@@ -23,6 +23,7 @@ prompt: |-
 
   FINAL RESULT: It should look like a real photo from a New Year's Eve party. Avoid distorted numbers, extra digits, extra fingers, plastic skin, real brand logos, watermarks, and any text other than "2027".
 image: /uploads/new-year-2027-rooftop-celebration-portrait.jpg
+beforeImage: /uploads/new-year-2027-rooftop-celebration-portrait-before.jpg
 category: image-editing
 subject: portrait
 tool: "AI image generator"

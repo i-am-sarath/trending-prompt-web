@@ -21,6 +21,7 @@ prompt: |-
 
   FINAL RESULT: It should look like the same photograph on the day it was taken, kept in perfect condition. Avoid new people, extra objects, modern clothing, changed expressions, text, captions, logos, and watermarks.
 image: /uploads/old-photo-restoration-repair-sharpen-colorize.jpg
+beforeImage: /uploads/old-photo-restoration-repair-sharpen-colorize-before.jpg
 category: image-editing
 subject: portrait
 tool: "AI image generator"

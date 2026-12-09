@@ -23,6 +23,7 @@ prompt: |-
 
   FINAL RESULT: It should look like a production still from a live-action fantasy epic, believable and grounded. Avoid glowing eyes, cartoonish proportions, extra limbs, distorted hands, plastic-looking armor, text, logos, or watermarks.
 image: /uploads/enchanted-forest-knight.jpg
+beforeImage: /uploads/enchanted-forest-knight-before.jpg
 category: image-editing
 subject: fantasy
 tool: "AI image generator"

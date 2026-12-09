@@ -21,6 +21,7 @@ prompt: |-
 
   FINAL RESULT: It should look like a photo of a real pen drawing made by a patient person with a school pen. Avoid colors other than blue ink and white-and-pale-blue paper, no pencil, no color fills, no digital brush look, no text, no signature, no watermark.
 image: /uploads/blue-ballpoint-graph-paper-sketch.jpg
+beforeImage: /uploads/blue-ballpoint-graph-paper-sketch-before.jpg
 category: image-editing
 subject: portrait
 tool: "AI image generator"

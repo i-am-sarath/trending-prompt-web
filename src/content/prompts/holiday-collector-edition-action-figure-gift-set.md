@@ -23,6 +23,7 @@ prompt: |-
 
   FINAL RESULT: It should look like a real e-commerce photo of a boxed toy. Avoid extra limbs, melted faces, duplicate accessories, misspelled text, real toy brands, movie characters, watermarks, and any text other than the two lines on the box.
 image: /uploads/holiday-collector-edition-action-figure-gift-set.jpg
+beforeImage: /uploads/holiday-collector-edition-action-figure-gift-set-before.jpg
 pinImage: /uploads/holiday-collector-edition-action-figure-gift-set-pin.jpg
 category: image-editing
 subject: product
