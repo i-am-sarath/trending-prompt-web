@@ -527,7 +527,13 @@ button { font: inherit; color: inherit; }
 /* ---------- Single entry ---------- */
 
 .entry { padding-block: clamp(1.25rem, 3.5vw, 2.5rem); }
-.entry__grid { display: grid; gap: clamp(1.5rem, 4vw, 2.75rem); margin-top: 1.25rem; }
+.entry__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 2.75rem);
+  margin-top: 1.25rem;
+}
+.entry__grid > * { min-width: 0; }
 .entry__title {
   font-family: var(--display);
   font-weight: 700;
@@ -756,11 +762,20 @@ button { font: inherit; color: inherit; }
   border: 1px solid var(--rule);
   border-radius: 4px;
   padding: 0.95rem 1.1rem;
-  overflow-x: auto;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
   font-size: 0.85rem;
   line-height: 1.65;
 }
-.prose pre code { background: none; border: 0; padding: 0; font-size: inherit; }
+.prose pre code {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: inherit;
+  white-space: inherit;
+  overflow-wrap: anywhere;
+}
 .prose blockquote {
   border-left: 2px solid var(--klein);
   padding-left: 1rem;
