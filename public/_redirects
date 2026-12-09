@@ -1,0 +1,16 @@
+# Proposed file: public/_redirects  (copied to dist/ by the Astro build)
+# Why: html_handling "auto-trailing-slash" answers the no-slash URL with a 307 (temporary).
+# _redirects rules run before static-asset handling and can answer 301 (permanent).
+# Static rules (exact pages). Canonical form stays "with slash" (matches canonicals + sitemap).
+/about /about/ 301
+/contact /contact/ 301
+/privacy /privacy/ 301
+/terms /terms/ 301
+/blog /blog/ 301
+/packs /packs/ 301
+# Dynamic rules (placeholders match one path segment only, so "/prompts/x/" is not matched = no loop).
+/blog/:slug /blog/:slug/ 301
+/packs/:slug /packs/:slug/ 301
+/prompts/:slug /prompts/:slug/ 301
+/category/:category /category/:category/ 301
+/tag/:tag /tag/:tag/ 301

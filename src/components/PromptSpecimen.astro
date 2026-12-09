@@ -12,9 +12,11 @@ interface Props {
    * page opts out.
    */
   collapsible?: boolean;
+  /** The prompt page renders its own prominent copy control, so it hides this one. */
+  showCopy?: boolean;
 }
 
-const { prompt, filename, collapsible = true } = Astro.props;
+const { prompt, filename, collapsible = true, showCopy = true } = Astro.props;
 const clauses = toClauses(prompt);
 const parsed = clauses.length > 1;
 
@@ -58,7 +60,7 @@ const bodyId = `prompt-${filename}`;
   )}
 
   <div class="actions">
-    <CopyButton text={prompt} />
+    {showCopy && <CopyButton text={prompt} slug={filename} />}
     <a
       class="btn btn--ghost"
       href={`data:text/plain;charset=utf-8,${encodeURIComponent(prompt)}`}

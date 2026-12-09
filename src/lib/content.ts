@@ -4,6 +4,12 @@ import { inHub, isHubSlug, tagSlug, type HubSlug } from './taxonomy';
 
 export type PromptEntry = CollectionEntry<'prompts'>;
 export type PostEntry = CollectionEntry<'posts'>;
+export type PackEntry = CollectionEntry<'packs'>;
+
+/** Slugs embedded in a markdown body with `{{prompt:slug}}` on its own line. */
+export function promptShortcodes(body: string): string[] {
+  return [...body.matchAll(/\{\{prompt:([^}\s]+)\}\}/g)].map((match) => match[1]);
+}
 
 export async function allPrompts(): Promise<PromptEntry[]> {
   const prompts = await getCollection('prompts');
@@ -30,6 +36,11 @@ export async function publishedPrompts(): Promise<PromptEntry[]> {
         `Published prompt "${prompt.slug}" pinImage does not match src/generated/media.json. Run node scripts/generate-images.mjs.`
       );
     }
+    if (prompt.data.beforeImage && media.beforeImage !== prompt.data.beforeImage) {
+      throw new Error(
+        `Published prompt "${prompt.slug}" beforeImage does not match src/generated/media.json. Run node scripts/generate-images.mjs.`
+      );
+    }
     if (prompt.data.subject && isHubSlug(prompt.data.subject)) {
       throw new Error(
         `Prompt "${prompt.slug}" uses subject "${prompt.data.subject}", which is a hub category. Use category for hubs and subject for a topic such as portrait or product.`
@@ -37,6 +48,38 @@ export async function publishedPrompts(): Promise<PromptEntry[]> {
     }
   }
   return prompts;
+}
+
+/** Published packs, newest first. Every listed prompt must itself be published. */
+export async function publishedPacks(): Promise<PackEntry[]> {
+  const packs = (await getCollection('packs', ({ data }) => !data.draft)).sort(
+    (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+  );
+  const prompts = await publishedPrompts();
+  const known = new Set(prompts.map((prompt) => prompt.slug));
+  for (const pack of packs) {
+    const seen = new Set<string>();
+    for (const slug of pack.data.prompts) {
+      if (seen.has(slug)) throw new Error(`Pack "${pack.slug}" lists "${slug}" more than once.`);
+      seen.add(slug);
+      if (!known.has(slug)) {
+        throw new Error(
+          `Pack "${pack.slug}" lists "${slug}", which is not a published prompt. Use the URL slug from /prompts/<slug>/.`
+        );
+      }
+    }
+  }
+  return packs;
+}
+
+/** Prompts in a pack, in the order the pack file lists them. */
+export function promptsInPack(pack: PackEntry, prompts: PromptEntry[]): PromptEntry[] {
+  const bySlug = new Map(prompts.map((prompt) => [prompt.slug, prompt]));
+  return pack.data.prompts.map((slug) => {
+    const entry = bySlug.get(slug);
+    if (!entry) throw new Error(`Pack "${pack.slug}" is missing prompt "${slug}".`);
+    return entry;
+  });
 }
 
 export async function publishedPosts(): Promise<PostEntry[]> {
@@ -80,8 +123,10 @@ export function relatedPosts(prompt: PromptEntry, posts: PostEntry[], limit = 3)
   const tool = prompt.data.tool?.toLowerCase();
   return posts
     .map((post) => {
+      const embedded = new Set(promptShortcodes(post.body));
       let score = 0;
       if (post.body.includes(`/prompts/${prompt.slug}`)) score += 6;
+      if (embedded.has(prompt.slug)) score += 6;
       for (const tag of post.data.tags) {
         const value = tag.toLowerCase();
         if (tags.has(value)) score += 2;
@@ -99,8 +144,12 @@ export function relatedPosts(prompt: PromptEntry, posts: PostEntry[], limit = 3)
 
 export function promptsForPost(post: PostEntry, prompts: PromptEntry[], limit = 4): PromptEntry[] {
   const explicit = new Set(post.data.relatedPrompts ?? []);
+  const embedded = new Set(promptShortcodes(post.body));
   const linked = prompts.filter(
-    (prompt) => explicit.has(prompt.slug) || post.body.includes(`/prompts/${prompt.slug}`)
+    (prompt) =>
+      explicit.has(prompt.slug) ||
+      embedded.has(prompt.slug) ||
+      post.body.includes(`/prompts/${prompt.slug}`)
   );
   if (linked.length > 0) return linked.slice(0, limit);
 

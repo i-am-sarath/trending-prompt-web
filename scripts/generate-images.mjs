@@ -41,6 +41,7 @@ for (const file of files) {
   const image = field(frontmatter, 'image');
   const category = field(frontmatter, 'category');
   const pinImage = field(frontmatter, 'pinImage');
+  const beforeImage = field(frontmatter, 'beforeImage');
   const slug = githubSlug(file.replace(/\.md$/, ''));
   if (!image) throw new Error(`${file} is missing image`);
 
@@ -86,6 +87,18 @@ for (const file of files) {
     entry.pinWidth = custom.width;
     entry.pinHeight = custom.height;
     entry.pinImage = pinImage;
+  }
+
+  if (beforeImage) {
+    const beforePath = path.join(root, 'public', beforeImage.replace(/^\//, ''));
+    try {
+      const beforeMeta = await sharp(beforePath).metadata();
+      entry.beforeImage = beforeImage;
+      entry.beforeWidth = beforeMeta.width;
+      entry.beforeHeight = beforeMeta.height;
+    } catch {
+      if (!draft) throw new Error(`Published prompt ${slug} is missing ${beforeImage}`);
+    }
   }
 
   manifest[slug] = entry;

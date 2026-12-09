@@ -24,6 +24,14 @@ const prompts = defineCollection({
       .string()
       .regex(/^\/uploads\/.+/, 'pinImage must be a path starting with /uploads/')
       .optional(),
+    /**
+     * Optional "before" photo for pack pages. When set, a pack shows it beside
+     * the example. Omit it and the pack shows only the example image.
+     */
+    beforeImage: z
+      .string()
+      .regex(/^\/uploads\/.+/, 'beforeImage must be a path starting with /uploads/')
+      .optional(),
     /** Primary hub. This is the category breadcrumb and the main /category/<slug>/ listing. */
     category: z.enum(HUB_SLUGS),
     /**
@@ -41,6 +49,9 @@ const prompts = defineCollection({
     trending: z.boolean().default(false),
     /** Hidden from the site, sitemap, and feeds. The file is still validated. */
     draft: z.boolean().default(false),
+  }).refine((d) => d.draft || d.tool !== 'MODEL-TBD', {
+    message: 'tool is still MODEL-TBD. Name the product that really produced the example image before publishing.',
+    path: ['tool'],
   }),
 });
 
@@ -60,4 +71,26 @@ const posts = defineCollection({
   }),
 });
 
-export const collections = { prompts, posts };
+const packs = defineCollection({
+  type: 'content',
+  schema: z.object({
+    title: z.string().min(1),
+    /** One or two sentences. Also the meta description. Aim for under 160 characters. */
+    description: z.string().min(40).max(220),
+    date: z.coerce.date(),
+    /**
+     * Prompt URL slugs, in display order. The slug is the last segment of
+     * /prompts/<slug>/, which matches the filename except where that filename
+     * contains characters the slug drops (an em dash becomes a double hyphen).
+     */
+    prompts: z.array(z.string().min(1)).min(1),
+    /** Optional social image. When omitted, the first prompt's display image is used. */
+    image: z
+      .string()
+      .regex(/^\/(?:uploads|media)\/.+/, 'image must start with /uploads/ or /media/')
+      .optional(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { prompts, posts, packs };

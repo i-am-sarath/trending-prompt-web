@@ -31,6 +31,11 @@ collections:
         widget: "image"
         required: false
         hint: "Leave empty for image-editing prompts. The build makes a 2:3 crop."
+      - label: "Before image (optional)"
+        name: "beforeImage"
+        widget: "image"
+        required: false
+        hint: "Shown beside the example on a pack page. Leave empty to show only the example. Run node scripts/generate-images.mjs after adding one."
       - label: "Category"
         name: "category"
         widget: "select"
@@ -98,4 +103,37 @@ collections:
         required: false
         hint: "Filename of a prompt without .md. A slug that does not exist fails the build."
       - { label: "Draft", name: "draft", widget: "boolean", default: false }
-      - { label: "Body", name: "body", widget: "markdown" }
+      - label: "Body"
+        name: "body"
+        widget: "markdown"
+        hint: "On its own line, {{prompt:slug}} embeds that prompt with copy and open buttons. slug is the /prompts/<slug>/ URL slug."
+
+  - name: "packs"
+    label: "Packs"
+    label_singular: "Pack"
+    folder: "src/content/packs"
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    sortable_fields: ["date", "title"]
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - label: "Description"
+        name: "description"
+        widget: "text"
+        hint: "One or two sentences, 40–220 characters. Used as the meta description."
+      - { label: "Date", name: "date", widget: "datetime" }
+      - label: "Prompt slugs"
+        name: "prompts"
+        widget: "list"
+        hint: "URL slug of a published prompt, in display order."
+      - label: "Social image (optional)"
+        name: "image"
+        widget: "image"
+        required: false
+        hint: "Leave empty to use the first prompt's display image."
+      - { label: "Draft", name: "draft", widget: "boolean", default: false, required: false }
+      - label: "Introduction"
+        name: "body"
+        widget: "markdown"
+        required: false

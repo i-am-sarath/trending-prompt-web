@@ -1,6 +1,6 @@
 ---
-title: Collectible Action Figure — Blister Pack Edition
-description: "Turn an uploaded photo into a collectible action figure sealed in a blister pack."
+title: Blister Pack Action Figure Prompt
+description: "A blister-pack action figure prompt: upload a photo and turn the person into a collectible toy in retail packaging."
 prompt: |-
   COLLECTIBLE ACTION FIGURE PRODUCT PORTRAIT — USE THE UPLOADED PHOTO AS THE IDENTITY REFERENCE
 
@@ -34,8 +34,64 @@ trending: false
 date: 2026-08-14T22:58
 ---
 
-The packaging conceit is what makes this prompt reliable: instead of asking the model to invent a photorealistic toy sculpt from scratch, which tends to produce uncanny plastic skin and melted proportions, it asks for a photograph of an already-packaged product. That is a category every image model has seen thousands of times in e-commerce and retail catalog data, so PACKAGING and LIGHTING are the load-bearing clauses here, not SUBJECT.
+## What this prompt does
 
-Naming the vacuum-formed blister bubble, the printed cardboard backing card, and a generic logo placeholder gives the model a concrete object to render rather than an abstract toy version of a person, which is why identity carries through more reliably than in plain figurine prompts. Keeping the brand and figure name generic, and swapping the figure name for whoever is in your reference photo, is what keeps this reproducible without tripping trademark-related refusals.
+This is a blister-pack action figure prompt. You upload a photo, and the editor presents that person as a finished toy sealed in a clear plastic bubble on a printed card. The face, hair, skin tone, and identity should survive the translation into painted plastic. The outfit should follow the reference rather than a generic superhero suit.
 
-The accessory row is the easiest lever to customize: match it to whatever actually reads in your reference photo, a laptop bag instead of a purse, a skateboard, a musical instrument, and the card feels bespoke instead of templated. LIGHTING is the second lever worth protecting: clean softbox product lighting is what sells the photographed-on-a-shelf illusion, so swapping it for anything moodier makes the packaging read as fake.
+The packaging is why this kind of prompt holds together. Asking for a loose toy often produces waxy skin and melted proportions. Asking for a photograph of a product that is already in a package points the editor at a kind of picture it has seen constantly: retail cards, softbox light, a vacuum-formed bubble, a cardboard back. Packaging and lighting are the load-bearing sections. The subject section matters, but it is not doing the job alone.
+
+The card should use a fictional brand and the person's first name as the figure name. Real company names are how these images pick up trademarks and how the letters turn into garbage. Swap the name for whoever is in the photo. The accessory row is the easiest customization: a bag, a mug, sunglasses, or whatever actually appears in the reference. Match those objects to the person and the card stops looking like a template.
+
+The loose figure on a desk, with its box and a sculpt on a monitor, is [Desk Collectible Figurine With Box](/prompts/desk-collectible-figurine-with-box/).
+
+## How to use it
+
+1. Choose a photo that shows the outfit, not only a tight crop of the eyes. A full or three-quarter view gives the editor clothes and hair to sculpt. A busy background is fine. The prompt replaces the scene with packaging.
+2. Upload the photo in the same message as the text.
+3. Put the person's first name in the packaging section, in quotes, in place of a vague "the subject's first name." Leave the brand fictional.
+4. Paste and check the first result at full size: face, bubble, card, and the small accessories. Read every word printed on the card.
+5. A vertical or square product frame works. A wide cinematic frame encourages a room around the package, which you do not need.
+
+## Tips for a better result
+
+Clean product light is what sells the shelf illusion. The prompt asks for softbox illumination, controlled reflections on the plastic, and a sharp front view. Moodier light makes the package look like a prop in a movie rather than a product photo. Protect that lighting section.
+
+## Common mistakes
+
+**A real toy logo appeared.** Repeat "fictional brand only, no real company names, no trademarked logos," and shorten the logo to a simple geometric mark.
+
+**The name is misspelled.** Put the first name in quotes and add "spell this name exactly, no extra letters." If it still fails, remove the name and keep the card graphic.
+
+**The outfit became a costume.** Point at the upload: "recreate the clothes in this photo as molded plastic, including colors, do not invent armor or a cape."
+
+## Three variations
+
+Use one instead of the main prompt. Keep the brand fictional, and insert the person's name where it says NAME.
+
+### Window box, not a bubble
+
+```
+COLLECTIBLE FIGURE IN A WINDOW BOX — USE THE UPLOADED PHOTO AS THE IDENTITY REFERENCE
+
+Turn the uploaded photo into a premium action figure inside a window box: a clear plastic window on a tall cardboard box, not a blister bubble. Keep the person's face, hair, and outfit colors, translated into painted plastic. The figure stands in a simple tray. Three small accessories sit in molded slots. Fictional brand mark only. The name on the box is "NAME", spelled exactly. Softbox product photo, entire box in frame, sharp focus, no real logos, no extra text, no watermarks.
+```
+
+### Two-pack
+
+```
+TWO-PACK ACTION FIGURE — USE THE UPLOADED PHOTO AS THE IDENTITY REFERENCE
+
+Turn the uploaded photo into a two-pack blister card showing the same person in two outfits from the photo if two looks are visible, or the same outfit twice if only one is. Both faces must match the upload. Clear blister over a printed card, fictional retro toy brand, the name "NAME" spelled exactly once. Two tiny accessories. Front-on product photo, softbox light, reflections on the plastic, no real brands, no copyrighted characters, no garbled paragraphs of text.
+```
+
+### Desk-hobby edition
+
+```
+HOBBY BLISTER FIGURE — USE THE UPLOADED PHOTO AS THE IDENTITY REFERENCE
+
+Turn the uploaded photo into a collectible figure in a blister pack themed around the person's actual hobby, using only objects that fit the reference. Keep the face and hair recognizable in toy form. Cardboard back in two flat colors, fictional brand, figure name "NAME" spelled exactly. Accessories: three simple molded items related to that hobby, mounted beside the figure. Clear bubble, e-commerce lighting, whole package visible, no real logos, no watermark, no extra people.
+```
+
+## Who it's for
+
+This is for the collectible-toy trend, a birthday image, or a profile picture that should look like a product shot. It suits people who want the outfit and face recognizable and do not need a loose statue on a shelf. That looser scene is the desk figurine prompt. Use a photo you have permission to turn into a product-style image, keep every brand on the card fictional, and read the printed name before you share it.

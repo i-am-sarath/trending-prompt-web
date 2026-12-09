@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PromptCard from '../../components/PromptCard.astro';
-import { promptsForPost, publishedPosts, publishedPrompts } from '../../lib/content';
+import { promptShortcodes, promptsForPost, publishedPosts, publishedPrompts } from '../../lib/content';
 import { formatLongDate, isoDate, readingTime } from '../../lib/prompt';
 import { absolute, SITE } from '../../lib/site';
 
@@ -12,6 +12,13 @@ export async function getStaticPaths() {
     for (const slug of post.data.relatedPrompts) {
       if (!prompts.some((prompt) => prompt.slug === slug)) {
         throw new Error(`Post "${post.slug}" relatedPrompts includes unknown slug "${slug}".`);
+      }
+    }
+    for (const slug of promptShortcodes(post.body)) {
+      if (!prompts.some((prompt) => prompt.slug === slug)) {
+        throw new Error(
+          `Post "${post.slug}" embeds {{prompt:${slug}}}, which is not a published prompt. Use the URL slug from /prompts/<slug>/.`
+        );
       }
     }
   }
