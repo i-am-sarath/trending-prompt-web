@@ -99,10 +99,10 @@ const legal = [
       </Fragment>
     )}
 
-    <!-- AdSense: uncomment and set client id AFTER approval -->
-    <!--
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
-    -->
+    <!-- Google AdSense (auto ads + site verification); production builds only -->
+    {import.meta.env.PROD && (
+      <script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6384260983473792" crossorigin="anonymous"></script>
+    )}
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
