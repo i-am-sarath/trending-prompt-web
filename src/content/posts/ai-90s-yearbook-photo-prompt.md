@@ -14,7 +14,7 @@ This prompt aims for the opposite: a portrait that could genuinely have been sca
 
 ![A 1990s-style yearbook portrait of a teenager with curtained brown hair in a denim jacket against a mottled blue studio backdrop](/uploads/90s-yearbook-portrait.jpg)
 
-**Copy the full prompt:** [90s Yearbook Portrait](/prompts/90s-yearbook-portrait/)
+{{prompt:90s-yearbook-portrait}}
 
 ## Why yearbook prompts are so reliable
 
