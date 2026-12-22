@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import { promptShortcode } from './src/lib/remark-prompt-embed.mjs';
 
 export default defineConfig({
   site: 'https://trendingprompt.org',
@@ -12,5 +13,6 @@ export default defineConfig({
     // Code blocks here are prompt text, not code, so plain <pre> styled by
     // global.css is both correct and lighter.
     syntaxHighlight: false,
+    remarkPlugins: [promptShortcode],
   },
 });
