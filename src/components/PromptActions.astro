@@ -1,0 +1,12 @@
+---
+import { promptActionsHtml } from '../lib/prompt-markup.mjs';
+
+interface Props {
+  prompt: string;
+  /** URL slug. Sent with the GA4 events. */
+  slug: string;
+}
+
+const { prompt, slug } = Astro.props;
+---
+<Fragment set:html={promptActionsHtml({ prompt, slug })} />

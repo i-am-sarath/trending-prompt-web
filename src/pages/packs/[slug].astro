@@ -1,0 +1,145 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PromptActions from '../../components/PromptActions.astro';
+import { promptsInPack, publishedPacks, publishedPrompts } from '../../lib/content';
+import { mediaRecord, mediaUrl, pinUrl } from '../../lib/images';
+import { excerpt, isoDate } from '../../lib/prompt';
+import { absolute, SITE } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const packs = await publishedPacks();
+  const prompts = await publishedPrompts();
+  return packs.map((pack) => ({
+    params: { slug: pack.slug },
+    props: { pack, items: promptsInPack(pack, prompts) },
+  }));
+}
+
+const { pack, items } = Astro.props;
+const { title, description, date } = pack.data;
+const { Content } = await pack.render();
+const pageUrl = absolute(`/packs/${pack.slug}`);
+const cover = items[0];
+const coverMedia = mediaRecord(cover.slug);
+if (!coverMedia) throw new Error(`No generated image for ${cover.slug}.`);
+const showPin = Boolean(cover.data.pinImage) || coverMedia.pin;
+const pinSrc = cover.data.pinImage ?? (coverMedia.pin ? pinUrl(cover.slug) : undefined);
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: title,
+    description,
+    url: pageUrl,
+    datePublished: isoDate(date),
+    isAccessibleForFree: true,
+    publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: title,
+    description,
+    numberOfItems: items.length,
+    itemListElement: items.map((entry, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: entry.data.title,
+      url: absolute(`/prompts/${entry.slug}`),
+      image: absolute(mediaUrl(entry.slug)),
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: absolute('/') },
+      { '@type': 'ListItem', position: 2, name: 'Packs', item: absolute('/packs') },
+      { '@type': 'ListItem', position: 3, name: title, item: pageUrl },
+    ],
+  },
+];
+---
+<BaseLayout
+  title={`${title} — AI prompt pack`}
+  description={excerpt(description, 155)}
+  image={mediaUrl(cover.slug)}
+  pinImage={showPin ? pinSrc : undefined}
+  ogWidth={showPin ? (coverMedia.pinWidth ?? coverMedia.width) : coverMedia.width}
+  ogHeight={showPin ? (coverMedia.pinHeight ?? coverMedia.height) : coverMedia.height}
+  imageAlt={`${cover.data.title} example output`}
+  schema={schema}
+>
+  <article class="shell page">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="crumbs__sep" aria-hidden="true">/</span>
+      <a href="/packs/">Packs</a>
+      <span class="crumbs__sep" aria-hidden="true">/</span>
+      <span class="crumbs__current" aria-current="page">{title}</span>
+    </nav>
+    <h1 class="page__title">{title}</h1>
+    <p class="lede lede--tight">{description}</p>
+    <div class="prose pack-intro"><Content /></div>
+
+    <div class="pack-list">
+      {items.map((entry) => {
+        const media = mediaRecord(entry.slug);
+        const before = entry.data.beforeImage;
+        return (
+          <section class="pack-item" id={`prompt-${entry.slug}`} aria-labelledby={`pack-${entry.slug}`}>
+            <div class="pack-item__media">
+              {before ? (
+                <div class="pair pair--split">
+                  <figure>
+                    <img
+                      src={before}
+                      alt={`Photo before ${entry.data.title}`}
+                      width={media?.beforeWidth}
+                      height={media?.beforeHeight}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <figcaption>Before</figcaption>
+                  </figure>
+                  <figure>
+                    <img
+                      src={mediaUrl(entry.slug)}
+                      alt={`${entry.data.title} example output`}
+                      width={media?.width}
+                      height={media?.height}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <figcaption>After</figcaption>
+                  </figure>
+                </div>
+              ) : (
+                <figure>
+                  <img
+                    src={mediaUrl(entry.slug)}
+                    alt={`${entry.data.title} example output`}
+                    width={media?.width}
+                    height={media?.height}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <figcaption>Example output</figcaption>
+                </figure>
+              )}
+            </div>
+            <div>
+              <h2 class="pack-item__title" id={`pack-${entry.slug}`}>
+                <a href={`/prompts/${entry.slug}/`}>{entry.data.title}</a>
+              </h2>
+              <p class="lede lede--tight">{entry.data.description}</p>
+              <pre class="prompt-plain pack-item__prompt">{entry.data.prompt}</pre>
+              <PromptActions prompt={entry.data.prompt} slug={entry.slug} />
+            </div>
+          </section>
+        );
+      })}
+    </div>
+  </article>
+</BaseLayout>

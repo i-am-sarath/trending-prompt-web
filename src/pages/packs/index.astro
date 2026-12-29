@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { promptsInPack, publishedPacks, publishedPrompts } from '../../lib/content';
+import { mediaRecord, mediaUrl, pinUrl } from '../../lib/images';
+import { absolute } from '../../lib/site';
+
+const packs = await publishedPacks();
+const prompts = await publishedPrompts();
+const title = 'Prompt packs — trendingprompt';
+const description =
+  'Themed packs of AI image prompts. Each pack shows the example, the full prompt, and buttons to copy it or open it in ChatGPT or Gemini.';
+
+const first = packs[0] ? promptsInPack(packs[0], prompts)[0] : undefined;
+const firstMedia = first ? mediaRecord(first.slug) : undefined;
+const pinImage = first && (first.data.pinImage || firstMedia?.pin)
+  ? (first.data.pinImage ?? pinUrl(first.slug))
+  : undefined;
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Prompt packs',
+    description,
+    url: absolute('/packs'),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Prompt packs',
+    description,
+    numberOfItems: packs.length,
+    itemListElement: packs.map((pack, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: pack.data.title,
+      url: absolute(`/packs/${pack.slug}`),
+      description: pack.data.description,
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: absolute('/') },
+      { '@type': 'ListItem', position: 2, name: 'Packs', item: absolute('/packs') },
+    ],
+  },
+];
+---
+<BaseLayout
+  title={title}
+  description={description}
+  image={first ? mediaUrl(first.slug) : undefined}
+  pinImage={pinImage}
+  ogWidth={pinImage ? (firstMedia?.pinWidth ?? firstMedia?.width) : firstMedia?.width}
+  ogHeight={pinImage ? (firstMedia?.pinHeight ?? firstMedia?.height) : firstMedia?.height}
+  imageAlt={first ? `${first.data.title} example output` : undefined}
+  schema={schema}
+>
+  <section class="shell page">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="crumbs__sep" aria-hidden="true">/</span>
+      <span class="crumbs__current" aria-current="page">Packs</span>
+    </nav>
+    <h1 class="page__title">Prompt packs</h1>
+    <p class="lede">
+      A pack is a set of prompts for one theme. Each one includes the example image, the exact text, and buttons to copy it or open it in ChatGPT or Gemini.
+    </p>
+  </section>
+
+  <section class="shell section" aria-label="All packs">
+    {packs.length === 0 ? (
+      <p class="empty">No packs yet.</p>
+    ) : (
+      <div class="pack-teasers">
+        {packs.map((pack) => {
+          const cover = promptsInPack(pack, prompts)[0];
+          return (
+            <a class="pack-teaser" href={`/packs/${pack.slug}/`}>
+              <img src={mediaUrl(cover.slug)} alt="" width="800" height="1000" loading="lazy" decoding="async" />
+              <span class="pack-teaser__body">
+                <span class="pack-teaser__title">{pack.data.title}</span>
+                <span class="pack-teaser__dek">{pack.data.description}</span>
+                <span class="pack-teaser__count">{pack.data.prompts.length} {pack.data.prompts.length === 1 ? 'prompt' : 'prompts'}</span>
+              </span>
+            </a>
+          );
+        })}
+      </div>
+    )}
+  </section>
+</BaseLayout>
