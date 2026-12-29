@@ -437,6 +437,56 @@
     "beforeWidth": 1200,
     "beforeHeight": 1600
   },
+  "turn-photo-into-3d-fashion-doll-prompt": {
+    "width": 1065,
+    "height": 1600,
+    "pin": true,
+    "pinWidth": 1000,
+    "pinHeight": 1500,
+    "beforeImage": "/uploads/turn-photo-into-3d-fashion-doll-prompt-before.jpg",
+    "beforeWidth": 1067,
+    "beforeHeight": 1600
+  },
+  "turn-photo-into-anime-character-prompt": {
+    "width": 1067,
+    "height": 1600,
+    "pin": true,
+    "pinWidth": 1000,
+    "pinHeight": 1500,
+    "beforeImage": "/uploads/turn-photo-into-anime-character-prompt-before.jpg",
+    "beforeWidth": 1067,
+    "beforeHeight": 1600
+  },
+  "turn-photo-into-bold-comic-portrait-prompt": {
+    "width": 1065,
+    "height": 1600,
+    "pin": true,
+    "pinWidth": 1000,
+    "pinHeight": 1500,
+    "beforeImage": "/uploads/turn-photo-into-bold-comic-portrait-prompt-before.jpg",
+    "beforeWidth": 1067,
+    "beforeHeight": 1600
+  },
+  "turn-photo-into-ocean-anime-painting-prompt": {
+    "width": 1200,
+    "height": 1600,
+    "pin": true,
+    "pinWidth": 1000,
+    "pinHeight": 1500,
+    "beforeImage": "/uploads/turn-photo-into-ocean-anime-painting-prompt-before.jpg",
+    "beforeWidth": 1089,
+    "beforeHeight": 1600
+  },
+  "turn-photo-into-pastel-doodle-prompt": {
+    "width": 1200,
+    "height": 1200,
+    "pin": true,
+    "pinWidth": 1000,
+    "pinHeight": 1500,
+    "beforeImage": "/uploads/turn-photo-into-pastel-doodle-prompt-before.jpg",
+    "beforeWidth": 1067,
+    "beforeHeight": 1600
+  },
   "winter-mountain-snow-cottage-portrait": {
     "width": 1200,
     "height": 1600,

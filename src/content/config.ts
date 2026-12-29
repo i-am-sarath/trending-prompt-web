@@ -44,6 +44,8 @@ const prompts = defineCollection({
     tags: z.array(z.string().min(1)).default([]),
     /** Where the prompt or example came from, if it needs a credit. */
     credit: z.string().min(1).optional(),
+    /** Optional URL for the credit line, such as the source photo page. */
+    creditUrl: z.string().url().optional(),
     date: z.coerce.date(),
     /** Editorial flag for the Trending row. Newest entries are surfaced separately. */
     trending: z.boolean().default(false),

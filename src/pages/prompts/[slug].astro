@@ -21,7 +21,7 @@ const posts = await publishedPosts();
 const entry = prompts.find((prompt) => prompt.slug === slug);
 if (!entry) throw new Error(`Missing prompt ${slug}`);
 
-const { title, prompt, description, category, tool, subject, tags, date, credit, trending, pinImage, beforeImage } = entry.data;
+const { title, prompt, description, category, tool, subject, tags, date, credit, creditUrl, trending, pinImage, beforeImage } = entry.data;
 const { Content } = await entry.render();
 const hasNotes = entry.body.trim().length > 0;
 const related = relatedPrompts(entry, prompts);
@@ -203,7 +203,12 @@ const schema = [
               ))}
           </div>
         )}
-        {credit && <p class="credit">Credit: {credit}</p>}
+        {credit && (
+          <p class="credit">
+            Credit:{' '}
+            {creditUrl ? <a href={creditUrl} rel="noopener">{credit}</a> : credit}
+          </p>
+        )}
         {packs.length > 0 && (
           <p class="pack-links">
             In {packs.length === 1 ? 'pack' : 'packs'}:
